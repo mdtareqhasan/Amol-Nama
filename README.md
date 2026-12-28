@@ -19,7 +19,7 @@
 
 সর্বশেষ release থেকে APK ডাউনলোড করে install করুন:
 
-- **সরাসরি ডাউনলোড:** [`app-release.apk` (v1.0.0)](https://github.com/mdtareqhasan/Amol-Nama/releases/download/v1.0.0/app-release.apk)
+- **সরাসরি ডাউনলোড:** [`AmolNama.apk` (v1.0.0)](https://github.com/mdtareqhasan/Amol-Nama/releases/download/v1.0.0/AmolNama.apk)
 - **সব release:** <https://github.com/mdtareqhasan/Amol-Nama/releases>
 
 APK-টি open করলেই install হবে (অজানা উৎস থেকে install-এর অনুমতি চাইতে পারে)।
