@@ -15,6 +15,16 @@
 | ভাষা | বাংলা (ডিফল্ট) ও English — অ্যাপের ভিতর থেকে বদলানো যায় |
 | ব্যাকএন্ড | আপনার নিজের Google Sheet + Drive (কোনো সার্ভার নেই) |
 
+## অ্যাপ ডাউনলোড (Android)
+
+সর্বশেষ release থেকে APK ডাউনলোড করে install করুন:
+
+- **সরাসরি ডাউনলোড:** [`app-release.apk` (v1.0.0)](https://github.com/mdtareqhasan/Amol-Nama/releases/download/v1.0.0/app-release.apk)
+- **সব release:** <https://github.com/mdtareqhasan/Amol-Nama/releases>
+
+APK-টি open করলেই install হবে (অজানা উৎস থেকে install-এর অনুমতি চাইতে পারে)।
+Google-এর সাথে সংযোগ ঐচ্ছিক — অ্যাপটি ইন্টারনেট ছাড়াই পুরোপুরি ব্যবহার করা যায়।
+
 ---
 
 ## সূচিপত্র
