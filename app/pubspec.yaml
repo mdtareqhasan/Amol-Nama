@@ -1,0 +1,51 @@
+name: amolnama
+description: "আমলনামা — offline-first daily habit tracker backed by Google Sheets and Drive."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.1
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  googleapis: ^19.0.0
+  googleapis_auth: ^2.4.0
+  google_sign_in: ^7.2.0
+  fl_chart: ^1.3.2
+  pdf: ^3.14.0
+  printing: ^5.16.0
+  intl: ^0.20.2
+  uuid: ^4.7.0
+  crypto: ^3.0.8
+  flutter_secure_storage: ^11.2.0
+  shared_preferences: ^2.5.6
+  path_provider: ^2.1.6
+  http: ^1.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.15.1
+  drift_dev: ^2.36.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/habit_catalog.json
+    - assets/content/amol_references.json
+    - assets/images/
+  fonts:
+    - family: NotoSansBengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali-Regular.ttf
+        - asset: assets/fonts/NotoSansBengali-Bold.ttf
+          weight: 700

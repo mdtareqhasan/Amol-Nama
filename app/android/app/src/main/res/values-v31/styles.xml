@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ splash screen: paper background + AmolNama icon (no Flutter logo,
+         no black splash). Framework windowSplashScreen* attributes on a Material
+         parent (android.jar has no Theme.SplashScreen style; that is androidx-only).
+         Below API 31 the LaunchTheme in values/ (launch_background) is used. -->
+    <style name="LaunchTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+    </style>
+</resources>

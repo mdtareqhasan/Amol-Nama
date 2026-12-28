@@ -1,0 +1,6 @@
+.idea/
+.puku/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store

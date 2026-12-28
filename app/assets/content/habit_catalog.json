@@ -1,0 +1,790 @@
+{
+  "version": 3,
+  "note": "Default amol list. The `fajr`, `dhuhr`, `asr`, `maghrib`, `isha`, `other` and `dua` groups come from the supplied Bengali amol sheet (দৈনন্দিন চেকলিস্ট) and are seeded for every new user. `polarity: negative` means the row is an avoid-habit: a done day means the behaviour was avoided. `title` is Bengali and `titleEn` is the English label. v3: Quran tilawat kept once after Fajr (5 pages) instead of repeated after every waqt; each waqt group now starts with its salah; Tahajjud is its own group; duplicate sleep-dhikr removed.",
+  "categories": [
+    {
+      "id": "fajr",
+      "title": "ফজরের আমল",
+      "titleEn": "Fajr amal",
+      "order": 1
+    },
+    {
+      "id": "dhuhr",
+      "title": "যোহর বাদের আমল",
+      "titleEn": "After Dhuhr",
+      "order": 2
+    },
+    {
+      "id": "asr",
+      "title": "আসর বাদের আমল",
+      "titleEn": "After Asr",
+      "order": 3
+    },
+    {
+      "id": "maghrib",
+      "title": "মাগরিব বাদের আমল",
+      "titleEn": "After Maghrib",
+      "order": 4
+    },
+    {
+      "id": "isha",
+      "title": "ইশা বাদের আমল",
+      "titleEn": "After Isha",
+      "order": 5
+    },
+    {
+      "id": "tahajjud",
+      "title": "তাহাজ্জুদের আমল",
+      "titleEn": "Tahajjud",
+      "order": 6
+    },
+    {
+      "id": "other",
+      "title": "অন্যান্য আমল",
+      "titleEn": "Other amal",
+      "order": 7
+    },
+    {
+      "id": "dua",
+      "title": "দুআ ও যিকির",
+      "titleEn": "Dua & dhikr",
+      "order": 8
+    },
+    {
+      "id": "sleep",
+      "title": "ঘুম ও সকাল",
+      "titleEn": "Sleep & morning",
+      "order": 9
+    },
+    {
+      "id": "body",
+      "title": "শরীর ও স্বাস্থ্য",
+      "titleEn": "Body & health",
+      "order": 10
+    },
+    {
+      "id": "family",
+      "title": "পরিবার ও সম্পর্ক",
+      "titleEn": "Family & relationships",
+      "order": 11
+    },
+    {
+      "id": "work",
+      "title": "কাজ ও উৎপাদনশীলতা",
+      "titleEn": "Work & productivity",
+      "order": 12
+    },
+    {
+      "id": "learning",
+      "title": "শেখা ও বই",
+      "titleEn": "Learning & books",
+      "order": 13
+    },
+    {
+      "id": "mind",
+      "title": "মানসিক প্রশান্তি",
+      "titleEn": "Peace of mind",
+      "order": 14
+    },
+    {
+      "id": "giving",
+      "title": "দান, সেবা ও কৃতজ্ঞতা",
+      "titleEn": "Giving & gratitude",
+      "order": 15
+    },
+    {
+      "id": "screen",
+      "title": "স্ক্রিন ও ডিজিটাল ভারসাম্য",
+      "titleEn": "Screen balance",
+      "order": 16
+    },
+    {
+      "id": "review",
+      "title": "ব্যক্তিগত পর্যালোচনা",
+      "titleEn": "Personal review",
+      "order": 17
+    }
+  ],
+  "habits": [
+    {
+      "id": "fajr-wake",
+      "category": "fajr",
+      "title": "ফজরের আগে ঘুম থেকে ওঠা",
+      "titleEn": "Wake up before Fajr",
+      "polarity": "positive",
+      "target": "ফজরের আগে",
+      "targetEn": "Before Fajr",
+      "frequency": "daily"
+    },
+    {
+      "id": "fajr-salah",
+      "category": "fajr",
+      "title": "ফজরের সালাত আওয়াল ওয়াক্তে",
+      "titleEn": "Fajr salah at its earliest time",
+      "polarity": "positive",
+      "target": "আওয়াল ওয়াক্ত",
+      "targetEn": "Earliest time",
+      "frequency": "daily"
+    },
+    {
+      "id": "fajr-quran",
+      "category": "fajr",
+      "title": "কুরআন তিলাওয়াত (ফজরের পর)",
+      "titleEn": "Quran recitation after Fajr",
+      "polarity": "positive",
+      "target": "৫ পৃষ্ঠা",
+      "targetEn": "5 pages",
+      "frequency": "daily"
+    },
+    {
+      "id": "fajr-istighfar",
+      "category": "fajr",
+      "title": "ইস্তেগফার ও দরুদ",
+      "titleEn": "Istighfar and durood",
+      "polarity": "positive",
+      "target": "১০০ বার",
+      "targetEn": "100 times",
+      "frequency": "daily"
+    },
+    {
+      "id": "fajr-tasbih",
+      "category": "fajr",
+      "title": "সুবহানাল্লাহি ওয়া বিহামদিহি",
+      "titleEn": "Subhanallahi wa bihamdihi",
+      "polarity": "positive",
+      "target": "১০০ বার",
+      "targetEn": "100 times",
+      "frequency": "daily"
+    },
+    {
+      "id": "fajr-duha",
+      "category": "fajr",
+      "title": "সালাতুদ দুহা (চাশত)",
+      "titleEn": "Salat ad-Duha (Chasht)",
+      "polarity": "positive",
+      "target": "২ রাকাত",
+      "targetEn": "2 rak'ah",
+      "frequency": "daily"
+    },
+    {
+      "id": "fajr-dhikr",
+      "category": "fajr",
+      "title": "সকালের যিকির ও দুআ",
+      "titleEn": "Morning dhikr and dua",
+      "polarity": "positive",
+      "target": "সকালে",
+      "targetEn": "Morning",
+      "frequency": "daily"
+    },
+    {
+      "id": "dhuhr-salah",
+      "category": "dhuhr",
+      "title": "যোহরের সালাত আওয়াল ওয়াক্তে",
+      "titleEn": "Dhuhr salah at its earliest time",
+      "polarity": "positive",
+      "target": "আওয়াল ওয়াক্ত",
+      "targetEn": "Earliest time",
+      "frequency": "daily"
+    },
+    {
+      "id": "dhuhr-tafsir",
+      "category": "dhuhr",
+      "title": "কুরআনের অর্থ ও তাফসির অধ্যয়ন",
+      "titleEn": "Quran meaning and tafsir study",
+      "polarity": "positive",
+      "target": "১ অংশ",
+      "targetEn": "1 section",
+      "frequency": "daily"
+    },
+    {
+      "id": "asr-salah",
+      "category": "asr",
+      "title": "আসরের সালাত আওয়াল ওয়াক্তে",
+      "titleEn": "Asr salah at its earliest time",
+      "polarity": "positive",
+      "target": "আওয়াল ওয়াক্ত",
+      "targetEn": "Earliest time",
+      "frequency": "daily"
+    },
+    {
+      "id": "asr-hadith",
+      "category": "asr",
+      "title": "হাদিস অধ্যয়ন",
+      "titleEn": "Hadith study",
+      "polarity": "positive",
+      "target": "৫টি হাদিস",
+      "targetEn": "5 hadith",
+      "frequency": "daily"
+    },
+    {
+      "id": "maghrib-salah",
+      "category": "maghrib",
+      "title": "মাগরিবের সালাত আওয়াল ওয়াক্তে",
+      "titleEn": "Maghrib salah at its earliest time",
+      "polarity": "positive",
+      "target": "আওয়াল ওয়াক্ত",
+      "targetEn": "Earliest time",
+      "frequency": "daily"
+    },
+    {
+      "id": "maghrib-istighfar",
+      "category": "maghrib",
+      "title": "ইস্তেগফার ও দরুদ (মাগরিবের পর)",
+      "titleEn": "Istighfar and durood after Maghrib",
+      "polarity": "positive",
+      "target": "১০০ বার",
+      "targetEn": "100 times",
+      "frequency": "daily"
+    },
+    {
+      "id": "maghrib-tasbih",
+      "category": "maghrib",
+      "title": "সুবহানাল্লাহি ওয়া বিহামদিহি (সন্ধ্যায়)",
+      "titleEn": "Subhanallahi wa bihamdihi (evening)",
+      "polarity": "positive",
+      "target": "১০০ বার",
+      "targetEn": "100 times",
+      "frequency": "daily"
+    },
+    {
+      "id": "isha-salah",
+      "category": "isha",
+      "title": "ইশার সালাত আওয়াল ওয়াক্তে",
+      "titleEn": "Isha salah at its earliest time",
+      "polarity": "positive",
+      "target": "আওয়াল ওয়াক্ত",
+      "targetEn": "Earliest time",
+      "frequency": "daily"
+    },
+    {
+      "id": "isha-book",
+      "category": "isha",
+      "title": "নির্দিষ্ট বই বা অডিও সিরিজ অধ্যয়ন",
+      "titleEn": "Study a set book or audio series",
+      "polarity": "positive",
+      "target": "১ অংশ",
+      "targetEn": "1 section",
+      "frequency": "daily"
+    },
+    {
+      "id": "tahajjud-salah",
+      "category": "tahajjud",
+      "title": "তাহাজ্জুদ সালাত",
+      "titleEn": "Tahajjud prayer",
+      "polarity": "positive",
+      "target": "রাতের শেষ অংশ",
+      "targetEn": "Last part of the night",
+      "frequency": "daily"
+    },
+    {
+      "id": "tahajjud-bitr",
+      "category": "tahajjud",
+      "title": "বিতর সালাত",
+      "titleEn": "Witr prayer",
+      "polarity": "positive",
+      "target": "ইশার পর",
+      "targetEn": "After Isha",
+      "frequency": "daily"
+    },
+    {
+      "id": "tahajjud-dua",
+      "category": "tahajjud",
+      "title": "তাহাজ্জুদে দুআ ও মোনাজাত",
+      "titleEn": "Dua and munajat in Tahajjud",
+      "polarity": "positive",
+      "target": "রাতের শেষ অংশ",
+      "targetEn": "Last part of the night",
+      "frequency": "daily"
+    },
+    {
+      "id": "other-rakat",
+      "category": "other",
+      "title": "১২ রাকাত সালাত (সুন্নাত ও নফল)",
+      "titleEn": "12 rak'ah salah (sunnah and nafl)",
+      "polarity": "positive",
+      "target": "১২ রাকাত",
+      "targetEn": "12 rak'ah",
+      "frequency": "daily"
+    },
+    {
+      "id": "other-fast",
+      "category": "other",
+      "title": "নফল রোজা",
+      "titleEn": "Voluntary fast",
+      "polarity": "positive",
+      "target": "সোম ও বৃহস্পতিবার",
+      "targetEn": "Mon & Thu",
+      "frequency": "weekly"
+    },
+    {
+      "id": "other-sleep-dhikr",
+      "category": "other",
+      "title": "ঘুমানোর আগের যিকির ও দুআ",
+      "titleEn": "Dhikr and dua before sleeping",
+      "polarity": "positive",
+      "target": "প্রতিদিন",
+      "targetEn": "Daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "other-adhan",
+      "category": "other",
+      "title": "আযানের জবাব",
+      "titleEn": "Answer the adhan",
+      "polarity": "positive",
+      "target": "প্রতি ওয়াক্তে",
+      "targetEn": "Every salah",
+      "frequency": "daily"
+    },
+    {
+      "id": "other-memorise",
+      "category": "other",
+      "title": "আয়াত, হাদিস বা দুআ মুখস্থ",
+      "titleEn": "Memorise an ayah, hadith or dua",
+      "polarity": "positive",
+      "target": "১টি",
+      "targetEn": "1 item",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-salah-five",
+      "category": "dua",
+      "title": "প্রত্যেক ওয়াক্তের সালাত পড়েছি",
+      "titleEn": "Prayed every salah on time",
+      "polarity": "positive",
+      "target": "৫ ওয়াক্ত",
+      "targetEn": "5 salah",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-jamaah",
+      "category": "dua",
+      "title": "সালাত জামাতে ও আওয়াল ওয়াক্তে আদায়",
+      "titleEn": "Salah in congregation at the earliest time",
+      "polarity": "positive",
+      "target": "প্রতি ওয়াক্তে",
+      "targetEn": "Every salah",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-sunnah-nafl",
+      "category": "dua",
+      "title": "সুন্নাত ও নফল সালাত আদায়",
+      "titleEn": "Sunnah and nafl salah offered",
+      "polarity": "positive",
+      "target": "প্রতিদিন",
+      "targetEn": "Daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-chasht",
+      "category": "dua",
+      "title": "চাশত, ইশরাক ও দোহর সালাত",
+      "titleEn": "Chasht, Ishraaq and Duha salah",
+      "polarity": "positive",
+      "target": "২ রাকাত",
+      "targetEn": "2 rak'ah",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-khushu",
+      "category": "dua",
+      "title": "সালাতে খুশু বজায় রাখা",
+      "titleEn": "Keep khushu in salah",
+      "polarity": "positive",
+      "target": "প্রতি সালাতে",
+      "targetEn": "Every salah",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-post-salah",
+      "category": "dua",
+      "title": "প্রত্যেক ফরজ নামাজের পর যিকির",
+      "titleEn": "Post-fard dhikr after every salah",
+      "polarity": "positive",
+      "target": "প্রতি ওয়াক্তে",
+      "targetEn": "Every salah",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-morning-evening",
+      "category": "dua",
+      "title": "সকাল ও বিকেলের দুআগুলো পড়েছি",
+      "titleEn": "Recited morning and evening duas",
+      "polarity": "positive",
+      "target": "সকাল-বিকেল",
+      "targetEn": "Morning & evening",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-masnoon",
+      "category": "dua",
+      "title": "দৈনন্দিন মাসনুন দুআগুলো পড়েছি",
+      "titleEn": "Recited the daily masnun duas",
+      "polarity": "positive",
+      "target": "প্রতিদিন",
+      "targetEn": "Daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-istighfar",
+      "category": "dua",
+      "title": "তাওবা ও ইস্তেগফার",
+      "titleEn": "Tawbah and istighfar",
+      "polarity": "positive",
+      "target": "অন্তত ১০০ বার",
+      "targetEn": "At least 100 times",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-surah-mulk",
+      "category": "dua",
+      "title": "ঘুমানোর আগে সূরাহ মূলক তিলাওয়াত",
+      "titleEn": "Recite Surah Mulk before sleeping",
+      "polarity": "positive",
+      "target": "প্রতিরাতে",
+      "targetEn": "Every night",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-durood",
+      "category": "dua",
+      "title": "রাসূল ﷺ এর উপর দরুদ",
+      "titleEn": "Durood upon the Prophet ﷺ",
+      "polarity": "positive",
+      "target": "১০০ বার",
+      "targetEn": "100 times",
+      "frequency": "daily"
+    },
+    {
+      "id": "dua-jannah",
+      "category": "dua",
+      "title": "জান্নাত লাভ ও জাহান্নাম থেকে মুক্তির দুআ",
+      "titleEn": "Dua for Jannah and protection from Jahannam",
+      "polarity": "positive",
+      "target": "প্রতিদিন ৩ বার",
+      "targetEn": "3 times daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "sleep-7-8h",
+      "category": "sleep",
+      "title": "৭–৮ ঘণ্টা ঘুম",
+      "titleEn": "Sleep 7–8 hours",
+      "polarity": "positive",
+      "target": "৭–৮ ঘণ্টা",
+      "targetEn": "7–8 hours",
+      "frequency": "daily"
+    },
+    {
+      "id": "sleep-early",
+      "category": "sleep",
+      "title": "রাত ১১টার আগে ঘুমানো",
+      "titleEn": "Sleep before 11 pm",
+      "polarity": "positive",
+      "target": "রাত ১১টা",
+      "targetEn": "11 pm",
+      "frequency": "daily"
+    },
+    {
+      "id": "sleep-screen-free",
+      "category": "sleep",
+      "title": "ঘুমের আগে ৩০ মিনিট স্ক্রিন-মুক্ত সময়",
+      "titleEn": "30 screen-free minutes before sleep",
+      "polarity": "positive",
+      "target": "৩০ মিনিট",
+      "targetEn": "30 minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "sleep-late",
+      "category": "sleep",
+      "title": "দেরিতে ঘুমানো",
+      "titleEn": "Sleeping late",
+      "polarity": "negative",
+      "target": "এড়িয়ে চলা",
+      "targetEn": "Avoid",
+      "frequency": "daily"
+    },
+    {
+      "id": "morning-sunlight",
+      "category": "sleep",
+      "title": "সকালে বাইরে বা রোদে কিছু সময়",
+      "titleEn": "Some time outside in the morning sun",
+      "polarity": "positive",
+      "target": "১০ মিনিট",
+      "targetEn": "10 minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "water",
+      "category": "body",
+      "title": "পর্যাপ্ত পানি পান",
+      "titleEn": "Drink enough water",
+      "polarity": "positive",
+      "target": "৮ গ্লাস",
+      "targetEn": "8 glasses",
+      "frequency": "daily"
+    },
+    {
+      "id": "healthy-food",
+      "category": "body",
+      "title": "স্বাস্থ্যকর খাবার",
+      "titleEn": "Eat healthy food",
+      "polarity": "positive",
+      "target": "অন্তত ২ বেলা",
+      "targetEn": "At least 2 meals",
+      "frequency": "daily"
+    },
+    {
+      "id": "walk",
+      "category": "body",
+      "title": "১০–১৫ মিনিট হাঁটা বা স্ট্রেচিং",
+      "titleEn": "Walk or stretch 10–15 minutes",
+      "polarity": "positive",
+      "target": "১৫ মিনিট",
+      "targetEn": "15 minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "movement-break",
+      "category": "body",
+      "title": "দীর্ঘক্ষণ বসে থাকলে নড়াচড়ার বিরতি",
+      "titleEn": "Movement break after sitting long",
+      "polarity": "positive",
+      "target": "প্রতি ঘণ্টায়",
+      "targetEn": "Every hour",
+      "frequency": "daily"
+    },
+    {
+      "id": "junk-food",
+      "category": "body",
+      "title": "অতিরিক্ত ভাজাপোড়া বা মিষ্টি",
+      "titleEn": "Excess fried food or sweets",
+      "polarity": "negative",
+      "target": "এড়িয়ে চলা",
+      "targetEn": "Avoid",
+      "frequency": "daily"
+    },
+    {
+      "id": "family-time",
+      "category": "family",
+      "title": "পরিবারের সাথে মনোযোগ দিয়ে সময়",
+      "titleEn": "Focused time with family",
+      "polarity": "positive",
+      "target": "২০ মিনিট",
+      "targetEn": "20 minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "call-parents",
+      "category": "family",
+      "title": "বাবা-মা বা প্রিয়জনকে ফোন",
+      "titleEn": "Call parents or loved ones",
+      "polarity": "positive",
+      "target": "১ বার",
+      "targetEn": "Once",
+      "frequency": "weekly"
+    },
+    {
+      "id": "kind-word",
+      "category": "family",
+      "title": "কাউকে একটি ভালো কথা বলা",
+      "titleEn": "Say a kind word to someone",
+      "polarity": "positive",
+      "target": "১ বার",
+      "targetEn": "Once",
+      "frequency": "daily"
+    },
+    {
+      "id": "neighbour-right",
+      "category": "family",
+      "title": "প্রতিবেশীর হক আদায়",
+      "titleEn": "Honour a neighbour's right",
+      "polarity": "positive",
+      "target": "প্রতিদিন",
+      "targetEn": "Daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "deep-work",
+      "category": "work",
+      "title": "সবচেয়ে গুরুত্বপূর্ণ কাজ আগে শেষ করা",
+      "titleEn": "Finish the most important task first",
+      "polarity": "positive",
+      "target": "১টি কাজ",
+      "targetEn": "1 task",
+      "frequency": "daily"
+    },
+    {
+      "id": "plan-day",
+      "category": "work",
+      "title": "দিনের পরিকল্পনা",
+      "titleEn": "Plan the day",
+      "polarity": "positive",
+      "target": "সকালে ৫ মিনিট",
+      "targetEn": "5 minutes in the morning",
+      "frequency": "daily"
+    },
+    {
+      "id": "procrastination",
+      "category": "work",
+      "title": "অকাজে সময় নষ্ট",
+      "titleEn": "Wasting time on idle activity",
+      "polarity": "negative",
+      "target": "এড়িয়ে চলা",
+      "targetEn": "Avoid",
+      "frequency": "daily"
+    },
+    {
+      "id": "halal-earning",
+      "category": "work",
+      "title": "হালাল উপায়ে রিজিক অন্বেষণ",
+      "titleEn": "Seek halal income",
+      "polarity": "positive",
+      "target": "প্রতিদিন",
+      "targetEn": "Daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "reading",
+      "category": "learning",
+      "title": "বই পড়া",
+      "titleEn": "Read a book",
+      "polarity": "positive",
+      "target": "১০ পৃষ্ঠা",
+      "targetEn": "10 pages",
+      "frequency": "daily"
+    },
+    {
+      "id": "learn-new",
+      "category": "learning",
+      "title": "প্রতিদিন একটি নতুন জিনিস শেখা",
+      "titleEn": "Learn one new thing each day",
+      "polarity": "positive",
+      "target": "১টি বিষয়",
+      "targetEn": "1 topic",
+      "frequency": "daily"
+    },
+    {
+      "id": "breathing",
+      "category": "mind",
+      "title": "নিঃশ্বাস বা মেডিটেশন",
+      "titleEn": "Breathing or meditation",
+      "polarity": "positive",
+      "target": "৫ মিনিট",
+      "targetEn": "5 minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "gratitude-three",
+      "category": "mind",
+      "title": "কৃতজ্ঞতার তিনটি লাইন লেখা",
+      "titleEn": "Write three lines of gratitude",
+      "polarity": "positive",
+      "target": "৩টি লাইন",
+      "targetEn": "3 lines",
+      "frequency": "daily"
+    },
+    {
+      "id": "anger",
+      "category": "mind",
+      "title": "রাগ বা চিৎকার",
+      "titleEn": "Anger or shouting",
+      "polarity": "negative",
+      "target": "এড়িয়ে চলা",
+      "targetEn": "Avoid",
+      "frequency": "daily"
+    },
+    {
+      "id": "backbiting",
+      "category": "mind",
+      "title": "গীবত বা মিথ্যা বলা",
+      "titleEn": "Backbiting or lying",
+      "polarity": "negative",
+      "target": "এড়িয়ে চলা",
+      "targetEn": "Avoid",
+      "frequency": "daily"
+    },
+    {
+      "id": "charity",
+      "category": "giving",
+      "title": "দান বা সদকা",
+      "titleEn": "Charity or sadaqah",
+      "polarity": "positive",
+      "target": "অন্তত সামান্য",
+      "targetEn": "Any amount",
+      "frequency": "daily"
+    },
+    {
+      "id": "volunteer",
+      "category": "giving",
+      "title": "স্বেচ্ছাসেবা বা একজনকে সাহায্য",
+      "titleEn": "Volunteer or help someone",
+      "polarity": "positive",
+      "target": "১ বার",
+      "targetEn": "Once",
+      "frequency": "weekly"
+    },
+    {
+      "id": "phone-overuse",
+      "category": "screen",
+      "title": "অতিরিক্ত ফোন ব্যবহার",
+      "titleEn": "Excessive phone use",
+      "polarity": "negative",
+      "target": "এড়িয়ে চলা",
+      "targetEn": "Avoid",
+      "frequency": "daily"
+    },
+    {
+      "id": "phone-free-meal",
+      "category": "screen",
+      "title": "খাবারের সময় ফোন ছাড়া",
+      "titleEn": "No phone during meals",
+      "polarity": "positive",
+      "target": "১ বেলা",
+      "targetEn": "1 meal",
+      "frequency": "daily"
+    },
+    {
+      "id": "lower-gaze",
+      "category": "screen",
+      "title": "দৃষ্টি সংযত রাখা",
+      "titleEn": "Keep the gaze lowered",
+      "polarity": "positive",
+      "target": "প্রতিদিন",
+      "targetEn": "Daily",
+      "frequency": "daily"
+    },
+    {
+      "id": "evening-review",
+      "category": "review",
+      "title": "দিনের পর্যালোচনা",
+      "titleEn": "Review the day",
+      "polarity": "positive",
+      "target": "৫ মিনিট",
+      "targetEn": "5 minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "weekly-review",
+      "category": "review",
+      "title": "সাপ্তাহিক পর্যালোচনা ও পরের সপ্তাহের পরিকল্পনা",
+      "titleEn": "Weekly review and plan the next week",
+      "polarity": "positive",
+      "target": "১ বার",
+      "targetEn": "Once",
+      "frequency": "weekly"
+    },
+    {
+      "id": "savings-log",
+      "category": "review",
+      "title": "আজকের খরচ বা সঞ্চয়ের হিসাব",
+      "titleEn": "Log today's spending or savings",
+      "polarity": "positive",
+      "target": "১ বার",
+      "targetEn": "Once",
+      "frequency": "daily"
+    }
+  ]
+}

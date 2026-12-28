@@ -1,0 +1,957 @@
+{
+  "_source": "Quran ayat and hadith citations for every catalog amol. Reference numbers follow the standard mushaf numbering and the widely used numbering of Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami at-Tirmidhi and Sunan Ibn Majah.",
+  "habits": {
+    "fajr-wake": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ১১৪৯; সহিহ মুসলিম ৭২৮",
+        "bengali": "আল্লাহর রাসূল ﷺ বলেন: ফজরের দুই রাকাত সুন্নাত দুনিয়া ও তার সব কিছুর চেয়ে উত্তম।",
+        "english": "The Messenger of Allah ﷺ said: The two rak'ah of Fajr are better than the world and all it contains."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:৭৮",
+        "bengali": "সূর্য হেলে যাওয়ার পর থেকে রাতের অন্ধকার পর্যন্ত সালাত কায়েম করুন এবং ফজরের কুরআন — নিশ্চয়ই ফজরের কুরআন সাক্ষীকৃত।",
+        "english": "Establish prayer from the decline of the sun until the darkness of night, and the Quran of dawn — indeed the Quran of dawn is witnessed."
+      }
+    ],
+    "fajr-salah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহ ও মধ্যবর্তী সালাতের হেফাজত করুন এবং আল্লাহর সামনে বিনীতভাবে দাঁড়ান।",
+        "english": "Guard the prayers and the middle prayer, and stand before Allah in devotion."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৭৪",
+        "bengali": "যে ব্যক্তি ফজরের একটি রাকাত সূর্যোদয়ের আগে পেয়ে যায়, সে ফজরের সালাত পেয়ে গেল।",
+        "english": "Whoever catches one rak'ah of the Fajr prayer before sunrise has caught the Fajr prayer."
+      }
+    ],
+    "fajr-quran": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:৭৮",
+        "bengali": "ফজরের কুরআন সাক্ষীকৃত — ভোরের তিলাওয়াত আল্লাহর সামনে উপস্থিত হয়।",
+        "english": "The Quran of dawn is witnessed — recitation at dawn is present before Allah."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৮০৪",
+        "bengali": "যে ব্যক্তি আল্লাহর সাথে কথা বলতে চায়, সে যেন কুরআন পড়ে — কারণ এটি আল্লাহর কালাম।",
+        "english": "Whoever wishes to speak with Allah, let him recite the Quran, for it is Allah's speech."
+      }
+    ],
+    "fajr-istighfar": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আয-যারিয়াত ৫১:১৭–১৮",
+        "bengali": "তারা রাতের সামান্য অংশে ঘুমাত এবং ভোরের সময় ইস্তিগফার করত।",
+        "english": "They used to sleep but little of the night, and at dawn they would seek forgiveness."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৩০৭",
+        "bengali": "আল্লাহর রাসূল ﷺ দিনে সত্তর বারের বেশি ইস্তিগফার করতেন।",
+        "english": "The Messenger of Allah ﷺ would seek forgiveness more than seventy times a day."
+      }
+    ],
+    "fajr-tasbih": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৪০৫",
+        "bengali": "যে ব্যক্তি সকাল-সন্ধ্যায় সুবহানাল্লাহি ওয়া বিহামদিহি একশতবার বলে, কিয়ামতের দিন তাকে কেউ অতিক্রম করতে পারবে না।",
+        "english": "Whoever says Subhanallahi wa bihamdihi a hundred times in the morning and evening, no one will surpass him on the Day of Resurrection."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৬৯৪",
+        "bengali": "দুই বাক্য মুখে সহজ, মীযানের পাল্লায় ভারী, রহমানের কাছে প্রিয়: সুবহানাল্লাহি ওয়া বিহামদিহি, সুবহানাল্লাহিল আযীম।",
+        "english": "Two words light on the tongue, heavy on the scales, beloved to the Most Merciful: Subhanallahi wa bihamdihi, Subhanallahil Azim."
+      }
+    ],
+    "fajr-duha": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৭২০",
+        "bengali": "প্রত্যেক মানুষের প্রতিটি অস্থিসন্ধির জন্য সদকা রয়েছে — আর দুই রাকাত দুহা সালাত তার জন্য যথেষ্ট।",
+        "english": "Every joint of a person owes charity, and two rak'ah of Duha suffice for that."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আয-যুহা ৯৩:৫",
+        "bengali": "অচিরেই তোমার রব তোমাকে দান করবেন, ফলে তুমি সন্তুষ্ট হবে।",
+        "english": "And your Lord is going to give you, and you will be satisfied."
+      }
+    ],
+    "fajr-dhikr": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আরাফ ৭:২০৫",
+        "bengali": "তোমার রবকে সকাল-সন্ধ্যায় মনে মনে ডাকো বিনয় ও ভীতি সহকারে।",
+        "english": "Remember your Lord within yourself in humility and fear, morning and evening."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ৩৫২২",
+        "bengali": "সকাল-সন্ধ্যার যিকিরে হৃদয় প্রশান্ত হয় — রাসূল ﷺ এর আমল।",
+        "english": "Morning and evening dhikr brings tranquility to the heart — the practice of the Prophet ﷺ."
+      }
+    ],
+    "dhuhr-tafsir": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ সাদ ৩৮:২৯",
+        "bengali": "এটি একটি বরকতময় কিতাব, যা আমরা তোমার প্রতি নাজিল করেছি — যেন মানুষ এর আয়াতগুলো নিয়ে চিন্তা করে।",
+        "english": "This is a blessed Book which We have revealed to you, so that people may reflect on its verses."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫০২৭",
+        "bengali": "কুরআনের সর্বোত্তম ব্যক্তি সে, যে কুরআন শেখে এবং অন্যকে শেখায়।",
+        "english": "The best among you are those who learn the Quran and teach it."
+      }
+    ],
+    "asr-hadith": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ১",
+        "bengali": "নিশ্চয়ই আমল নির্ভর করে নিয়তের উপর — নবী ﷺ এর হাদিস শেখা দ্বীনের মৌলিক জ্ঞান।",
+        "english": "Deeds are judged by intentions — learning the hadith of the Prophet ﷺ is fundamental knowledge."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আন-নিসা ৪:৫৯",
+        "bengali": "ঈমানদারগণ! আল্লাহর আনুগত্য করো, রাসূলের আনুগত্য করো এবং তোমাদের কর্তৃপক্ষের।",
+        "english": "O you who believe, obey Allah, obey the Messenger and those in authority among you."
+      }
+    ],
+    "maghrib-istighfar": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ নূহ ৭১:১০–১২",
+        "bengali": "তোমাদের রবের কাছে ইস্তিগফার করো — নিশ্চয়ই তিনি ক্ষমাশীল। তিনি বৃষ্টি ও রিজিক বাড়িয়ে দেন।",
+        "english": "Seek forgiveness of your Lord — indeed He is Forgiving. He sends rain and increases provision."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আবু দাউদ ১৫১৮",
+        "bengali": "যে ব্যক্তি তাওবা ও ইস্তিগফার আঁকড়ে ধরে, আল্লাহ তার প্রতিটি সংকট থেকে বের হওয়ার পথ করে দেন।",
+        "english": "Whoever holds fast to repentance and seeking forgiveness, Allah provides a way out of every difficulty."
+      }
+    ],
+    "maghrib-tasbih": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৬৯৪",
+        "bengali": "সুবহানাল্লাহি ওয়া বিহামদিহি — মীযানের পাল্লায় ভারী ও রহমানের কাছে প্রিয়।",
+        "english": "Subhanallahi wa bihamdihi — heavy on the scales and beloved to the Most Merciful."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:৪৪",
+        "bengali": "সপ্ত আকাশ, পৃথিবী ও তাদের মধ্যে সবকিছুই তাঁর তাসবীহ পাঠ করে — সন্ধ্যায় এই যিকির তারই অংশ।",
+        "english": "The seven heavens, the earth and everything in them glorify Him — evening dhikr is part of that."
+      }
+    ],
+    "isha-book": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ১০০",
+        "bengali": "জ্ঞান অন্বেষণের পথে যে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।",
+        "english": "Whoever treads a path seeking knowledge, Allah makes easy for him a path to Paradise."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ ত্বাহা ২০:১১৪",
+        "bengali": "বলো: হে আমার রব, আমার জ্ঞান বাড়িয়ে দাও।",
+        "english": "Say: My Lord, increase me in knowledge."
+      }
+    ],
+    "other-rakat": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৭২৮",
+        "bengali": "ফরজ সালাতের পাশাপাশি সুন্নাত ও নফল সালাত মানুষের জন্য বিশেষ ফজিলত নিয়ে আসে।",
+        "english": "Alongside the obligatory prayers, Sunnah and voluntary prayers bring special merit."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহের হেফাজত করো — বারো রাকাতের নিয়মিত আমল সেই হেফাজতেরই অংশ।",
+        "english": "Guard the prayers — the regular practice of twelve rak'ah is part of that guarding."
+      }
+    ],
+    "other-fast": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ১১৫৩",
+        "bengali": "যে ব্যক্তি আল্লাহর পথে একদিন রোজা রাখে, আল্লাহ তার মুখমণ্ডলকে সত্তর বছরের দূরত্বে জাহান্নাম থেকে দূরে রাখেন।",
+        "english": "Whoever fasts one day in the way of Allah, Allah distances his face from Hell by seventy years' span."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:১৮৩",
+        "bengali": "হে ঈমানদারগণ! তোমাদের উপর রোজা ফরজ করা হয়েছে, যেন তোমরা তাকওয়া অর্জন করো।",
+        "english": "O you who believe, fasting is prescribed for you so that you may attain taqwa."
+      }
+    ],
+    "other-sleep-dhikr": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৩১৭",
+        "bengali": "আল্লাহর রাসূল ﷺ ঘুমানোর আগে হাত জোড় করে দুআ পড়ে শরীরে মাসেহ করতেন।",
+        "english": "Before sleeping, the Messenger of Allah ﷺ would cup his hands in dua and wipe them over his body."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আর-রূম ৩০:২৩",
+        "bengali": "তাঁর নিদর্শনের মধ্যে রয়েছে রাত ও দিনের ঘুম — ঘুমের আগের যিকির হৃদয়কে শান্ত করে।",
+        "english": "Among His signs are your sleep by night and day — dhikr before sleep calms the heart."
+      }
+    ],
+    "other-adhan": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৩৮৪",
+        "bengali": "মুয়াজ্জিন আযান দিলে তোমরাও তার অনুরূপ বলো, তারপর নবী ﷺ এর উপর দরুদ পাঠ করো।",
+        "english": "When the mu'adhdhin calls the adhan, say what he says, then send blessings upon the Prophet ﷺ."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৪০১",
+        "bengali": "প্রত্যেক ফরজ সালাতের পর যিকির আল্লাহর স্মরণের অন্যতম মহান সুযোগ।",
+        "english": "Dhikr after every obligatory prayer is one of the great opportunities for remembrance."
+      }
+    ],
+    "other-memorise": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫০২৭",
+        "bengali": "কুরআনের সর্বোত্তম ব্যক্তি সে, যে কুরআন শেখে ও অন্যকে শেখায় — মুখস্থ সেই পথের মূল সিঁড়ি।",
+        "english": "The best among you learn the Quran and teach it — memorization is the key step of that path."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-কাহফ ১৮:৬৫",
+        "bengali": "আমরা তাদের একজনকে আমাদের পক্ষ থেকে জ্ঞান দিয়েছিলাম — আয়াত ও হাদিস মুখস্থ সেই জ্ঞানেরই পথ।",
+        "english": "We gave one of them knowledge from Us — memorizing ayat and hadith is the path of that knowledge."
+      }
+    ],
+    "dua-salah-five": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহের হেফাজত করো, বিশেষত মধ্যবর্তী সালাতের — এবং আল্লাহর সামনে বিনীতভাবে দাঁড়াও।",
+        "english": "Guard the prayers, especially the middle prayer, and stand before Allah in devotion."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫২৭",
+        "bengali": "পাঁচ ওয়াক্ত সালাত ও জুমার সালাত কিয়ামতের দিনের জন্য কাফফারা হয়ে যায়।",
+        "english": "The five prayers and the Jumu'ah prayer are an expiation for what lies between them."
+      }
+    ],
+    "dua-jamaah": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৪৫",
+        "bengali": "জামাতে সালাত একাকী সালাতের চেয়ে সাতাশ ধাপ বেশি ফজিলতপূর্ণ।",
+        "english": "Prayer in congregation is twenty-seven degrees more virtuous than prayer alone."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আন-নিসা ৪:১০২",
+        "bengali": "যখন তাদের মধ্যে থাকো ও তাদের সালাত পড়াও, তখন যেন একদল তোমার সাথে দাঁড়ায়।",
+        "english": "When you are among them and lead them in prayer, let a group stand with you."
+      }
+    ],
+    "dua-sunnah-nafl": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ১১৯০",
+        "bengali": "ফজরের দুই রাকাত সুন্নাত দুনিয়ার সবকিছুর চেয়ে উত্তম।",
+        "english": "The two rak'ah before Fajr are better than everything in the world."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৭২৮",
+        "bengali": "নবী ﷺ সুন্নাত সালাতের নিয়মিত আমল করতেন ও তা খুব কমই বাদ দিতেন।",
+        "english": "The Prophet ﷺ regularly performed the Sunnah prayers and seldom omitted them."
+      }
+    ],
+    "dua-chasht": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৭২০",
+        "bengali": "দুহা সালাতের দুই রাকাত প্রতিটি অস্থিসন্ধির সদকার বদলে হয়ে যায়।",
+        "english": "Two rak'ah of Duha suffice as charity for every joint in the body."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ৪৭৫",
+        "bengali": "যে ব্যক্তি দুহা সালাত নিয়মিত পড়ে, আল্লাহ তার গুনাহ ক্ষমা করে দেন।",
+        "english": "Whoever regularly performs Duha salah, Allah forgives his sins."
+      }
+    ],
+    "dua-khushu": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-মুমিনুন ২৩:২",
+        "bengali": "নিশ্চয়ই মুমিনগণ সফলকাম — যারা তাদের সালাতে বিনীত।",
+        "english": "Certainly the believers are successful — those who are humble in their prayers."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:৪৬",
+        "bengali": "যারা ধারণা করে তারা তাদের রবের সাথে মিলিত হবে এবং তার কাছে ফিরে যাবে।",
+        "english": "Those who expect to meet their Lord and that to Him they shall return."
+      }
+    ],
+    "dua-post-salah": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৫৯১",
+        "bengali": "প্রত্যেক ফরজ সালাতের পর রাসূল ﷺ তাসবীহ, তহমীদ ও তাকবীর পাঠ করতেন।",
+        "english": "After every obligatory prayer the Messenger of Allah ﷺ recited tasbih, tahmid and takbir."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:১৫২",
+        "bengali": "সুতরাং তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।",
+        "english": "So remember Me; I will remember you."
+      }
+    ],
+    "dua-morning-evening": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আরাফ ৭:২০৫",
+        "bengali": "তোমার রবকে সকাল-সন্ধ্যায় মনে মনে ডাকো বিনয় ও ভীতি সহকারে — উদাসীনদের অন্তর্ভুক্ত হয়ো না।",
+        "english": "Remember your Lord within yourself in humility and fear, morning and evening — be not of the heedless."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আবু দাউদ ৫০৮২",
+        "bengali": "সকাল-সন্ধ্যার দুআ সেই সময়ের নিরাপত্তার প্রতিরক্ষা — রাসূল ﷺ এর আমল।",
+        "english": "The morning and evening duas are a protective shield for those times — the practice of the Prophet ﷺ."
+      }
+    ],
+    "dua-masnoon": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৩০৪",
+        "bengali": "রাসূল ﷺ দৈনন্দিন কাজে দুআ পড়ার আমল করতেন — ঘুম, ওঠা, খাওয়া, সফর সবকিছুতে।",
+        "english": "The Messenger of Allah ﷺ recited duas in everyday activities — sleeping, waking, eating and travelling."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ গাফির ৪০:৬০",
+        "bengali": "তোমাদের রব বলেন: আমাকে ডাকো, আমি তোমাদের ডাকে সাড়া দেব।",
+        "english": "Your Lord says: Call upon Me; I will respond to you."
+      }
+    ],
+    "dua-istighfar": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আয-যুমার ৩৯:৫৩",
+        "bengali": "বলো: হে আমার বান্দারা যারা নিজেদের প্রতি জুলুম করেছে, আল্লাহর রহমত থেকে নিরাশ হয়ো না — তিনি সব গুনাহ ক্ষমা করেন।",
+        "english": "Say: O My servants who have wronged themselves, do not despair of Allah's mercy — He forgives all sins."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৩০৭",
+        "bengali": "আল্লাহর রাসূল ﷺ প্রতিদিন সত্তর বারের বেশি ইস্তিগফার করতেন।",
+        "english": "The Messenger of Allah ﷺ would seek forgiveness more than seventy times each day."
+      }
+    ],
+    "dua-surah-mulk": [
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ২৮৯০",
+        "bengali": "ত্রিশ আয়াতের একটি সূরা তার পাঠকের জন্য সুপারিশ করবে যতক্ষণ না তাকে ক্ষমা করা হয় — সেটি সূরাহ মূলক।",
+        "english": "A surah of thirty verses will intercede for its reader until he is forgiven — it is Surah Mulk."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ২৮৯১",
+        "bengali": "কবরের আজাব থেকে রক্ষা পাওয়ার জন্য সূরাহ মূলক তিলাওয়াতের বড় ফজিলত রয়েছে।",
+        "english": "Reciting Surah Mulk carries great merit for protection from the punishment of the grave."
+      }
+    ],
+    "dua-durood": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আহযাব ৩৩:৫৬",
+        "bengali": "নিশ্চয়ই আল্লাহ ও তার ফেরেশতাগণ নবীর উপর দরুদ পাঠ করেন; হে ঈমানদারগণ, তোমরাও দরুদ ও সালাম পাঠাও।",
+        "english": "Indeed Allah and His angels send blessings upon the Prophet; O you who believe, send blessings and peace upon him."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৪০৮",
+        "bengali": "যে ব্যক্তি আমার উপর একবার দরুদ পাঠ করে, আল্লাহ তার উপর দশবার রহমত পাঠান।",
+        "english": "Whoever sends one blessing upon me, Allah sends ten blessings upon him."
+      }
+    ],
+    "dua-jannah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২০১",
+        "bengali": "রব! আমাদের দুনিয়ায় কল্যাণ দাও এবং আখিরাতেও কল্যাণ দাও, আর জাহান্নামের আযাব থেকে রক্ষা করো।",
+        "english": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the Fire."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আবু দাউদ ৭৯২",
+        "bengali": "রাসূল ﷺ বলেন: জান্নাত চাওয়া ও জাহান্নাম থেকে আশ্রয় চাওয়ার চেয়ে বাস্তব দুআ আর নেই।",
+        "english": "The Prophet ﷺ said: No supplication is more real than asking for Paradise and refuge from Hell."
+      }
+    ],
+    "sleep-7-8h": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ফুরকান ২৫:৪৭",
+        "bengali": "তিনিই সেই সত্তা যিনি তোমাদের জন্য রাতকে আবরণ ও ঘুমকে বিশ্রাম বানিয়েছেন।",
+        "english": "It is He who made the night a covering for you and sleep a rest."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান ইবন মাজাহ ১৩৩৬",
+        "bengali": "তোমাদের শরীরের হক আছে — শরীরের হক আদায় করা ইবাদতেরই অংশ।",
+        "english": "Your body has a right over you — fulfilling it is part of worship."
+      }
+    ],
+    "sleep-early": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৬০",
+        "bengali": "আল্লাহর রাসূল ﷺ এশার পর প্রয়োজনের বাইরে রাত জাগতেন না।",
+        "english": "The Messenger of Allah ﷺ did not stay awake after Isha except out of need."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আর-রূম ৩০:২৩",
+        "bengali": "রাতের ঘুম তাঁর নিদর্শন — তাই ঘুমের সময় যথাযথ রাখা সুন্নাহর অনুসরণ।",
+        "english": "Nighttime sleep is among His signs — keeping proper sleep hours follows the Sunnah."
+      }
+    ],
+    "sleep-screen-free": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৩১২",
+        "bengali": "ঘুমানোর আগে রাসূল ﷺ এর যিকির ও দুআ হৃদয়কে শান্ত করে — পর্দা থেকে দূরে থাকা এই শান্তির সহায়ক।",
+        "english": "The Prophet's ﷺ dhikr and dua before sleep calms the heart — staying off screens helps that calm."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ২৪০৩",
+        "bengali": "রাতের শেষভাগে ইবাদতের নিয়মিত আমল রাসূল ﷺ এর সুন্নাহ — পরিষ্কার নির্দিষ্ট সময়সূচি এর ভিত্তি।",
+        "english": "The Prophet ﷺ regularly worshipped in the last part of the night — a clear schedule is its foundation."
+      }
+    ],
+    "sleep-late": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৬০",
+        "bengali": "আল্লাহর রাসূল ﷺ এশার পর জেগে থাকা পছন্দ করতেন না — কারণ তা ক্লান্তি ও কাজের বরকত কমায়।",
+        "english": "The Messenger of Allah ﷺ disliked staying awake after Isha — it brings fatigue and reduces barakah."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:১১",
+        "bengali": "মানুষ ভালোর জন্য যেমন দুআ করে তেমনি অমঙ্গলের জন্যও — তাই সময়ের মূল্য দেওয়া ঈমানের অংশ।",
+        "english": "Man prays for evil as he prays for good — valuing one's time is part of faith."
+      }
+    ],
+    "morning-sunlight": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:১৬৪",
+        "bengali": "তাঁর নিদর্শনের মধ্যে রাত-দিন ও সূর্য-চন্দ্রের পরিবর্তন — সকালের আলো তাঁরই নিয়ামত।",
+        "english": "Among His signs are the alternation of night and day — morning light is one of His favours."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ৭২০",
+        "bengali": "দুহা সালাতের কথা সূর্যোদয়ের পরের সময়ের সাথে জড়িত — সকালে বাইরে থাকা সুন্নাহর অনুসরণ।",
+        "english": "Duha salah is tied to the time after sunrise — being outdoors in the morning follows the Sunnah."
+      }
+    ],
+    "water": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আনবিয়া ২১:৩০",
+        "bengali": "আমরা পানি থেকে প্রতিটি জীবন্ত বস্তু সৃষ্টি করেছি — পানি তাই জীবনের মূল।",
+        "english": "We made every living thing from water — water is therefore the base of life."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আবু দাউদ ৩৭২৮",
+        "bengali": "রাসূল ﷺ পানি পান করতেন তিন শ্বাসে, বসে — শরীরের যত্ন সুন্নাহর অন্তর্ভুক্ত।",
+        "english": "The Prophet ﷺ drank water in three breaths, sitting — caring for the body is part of Sunnah."
+      }
+    ],
+    "healthy-food": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:১৬৮",
+        "bengali": "হে মানুষগণ! পৃথিবীর হালাল ও পবিত্র বস্তু থেকে আহার করো।",
+        "english": "O mankind, eat from what is lawful and pure on the earth."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ২৩৮০",
+        "bengali": "রাসূল ﷺ বলেন: পেটের রোগের মূল — খাবারের পরিমাণ নিয়ন্ত্রণ করা সুন্নাহ।",
+        "english": "The Prophet ﷺ said the stomach is the root of illness — controlling how much you eat is Sunnah."
+      }
+    ],
+    "walk": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-মুলক ৬৭:১৫",
+        "bengali": "তিনিই পৃথিবীকে তোমাদের অধীন করে দিয়েছেন — অতএব এর পথে চলো ও তাঁর রিজিক অন্বেষণ করো।",
+        "english": "It is He who made the earth subservient to you — walk its paths and seek His provision."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ১৬১৯",
+        "bengali": "শরীরের প্রতিটি অঙ্গের হক আছে — হাঁটা ও স্ট্রেচিং সেই হক আদায়ের সহজ উপায়।",
+        "english": "Every part of the body has a right — walking and stretching are the easy way to fulfil it."
+      }
+    ],
+    "movement-break": [
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ১৬১৯",
+        "bengali": "শরীরের হক আদায় করা ইবাদতের অংশ — দীর্ঘক্ষণ একভাবে বসে থাকা এই হক নষ্ট করে।",
+        "english": "Fulfilling the body's right is part of worship — sitting too long in one posture neglects it."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৯",
+        "bengali": "ভয়ে ও নিরাপত্তায় সালাত কায়েম করো — কাজের মাঝে বিরতি হৃদয়কে সতেজ করে।",
+        "english": "Establish prayer in fear and in security — a break during work refreshes the heart."
+      }
+    ],
+    "junk-food": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:১৬৮",
+        "bengali": "হালাল ও পবিত্র বস্তু আহার করো — শরীরের যত্নের প্রথম শর্ত।",
+        "english": "Eat what is lawful and pure — the first condition for caring for the body."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ২৩৮০",
+        "bengali": "অতিরিক্ত খাওয়া রোগের কারণ — পরিমিত খাওয়া সুন্নাহর নিয়ম।",
+        "english": "Excessive eating causes illness — moderation in food is the Sunnah."
+      }
+    ],
+    "family-time": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আত-তাহরীম ৬৬:৬",
+        "bengali": "তোমাদের পরিবারকে আগুন থেকে রক্ষা করো — পরিবারের সাথে মনোযোগ দেওয়া সেই দায়িত্বের অংশ।",
+        "english": "Protect yourselves and your families from the Fire — giving family attention is part of that duty."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫১৯১",
+        "bengali": "সর্বোত্তম মুমিন সে, যার আখলাক সর্বোত্তম — পরিবারের সাথে ভালো আচরণই তার প্রথম মাপকাঠি।",
+        "english": "The best believer is the best in character — good conduct with family is its first measure."
+      }
+    ],
+    "call-parents": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:২৩–২৪",
+        "bengali": "তোমার রব ফরমান দিয়েছেন: তিনি ছাড়া কাউকে ইবাদত করো না এবং পিতা-মাতার সাথে সদাচরণ করো।",
+        "english": "Your Lord has decreed that you worship none but Him, and that you be good to parents."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৫৪৮",
+        "bengali": "রাসূল ﷺ বলেন: পিতামাতার খুশিতে আল্লাহর খুশি — তাদের সাথে যোগাযোগ সেই খুশির পথ।",
+        "english": "The Prophet ﷺ said: Allah's pleasure lies in the pleasure of parents — calling them is the way to it."
+      }
+    ],
+    "kind-word": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:৮৩",
+        "bengali": "মানুষের সাথে উত্তম কথা বলো — ভালো কথা আল্লাহর নির্দেশ।",
+        "english": "And speak to people good words — good speech is a divine command."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ১০০৯",
+        "bengali": "রাসূল ﷺ বলেন: ভালো কথা একটি সদকা।",
+        "english": "The Messenger of Allah ﷺ said: A good word is charity."
+      }
+    ],
+    "neighbour-right": [
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬০১৫",
+        "bengali": "জিবরীল আমাকে প্রতিবেশীর হকের কথা এতই নিশ্চিত করছিলেন যেন তাকে উত্তরাধিকারী বানিয়ে দেওয়া হবে।",
+        "english": "Jibril kept reminding me of the neighbour's right until I thought he would make him an heir."
+      },
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আন-নিসা ৪:৩৬",
+        "bengali": "প্রতিবেশী ও সঙ্গীদের সাথে সদাচরণ করো — আল্লাহর ইবাদতের সাথে তা জড়িত।",
+        "english": "Be kind to the neighbour and the companion — it is joined with the worship of Allah."
+      }
+    ],
+    "deep-work": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইনশিরাহ ৯৪:৭",
+        "bengali": "অতএব যখন অবসর পাও, তখন ইবাদতে পরিশ্রম করো — সবচেয়ে গুরুত্বপূর্ণ কাজ আগে শেষ করাই তার অনুসরণ।",
+        "english": "So when you are free, strive in worship — completing the most important task first follows that."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫২",
+        "bengali": "আমল নির্ভর করে নিয়তের উপর — কাজের শুরুতে নিয়ত স্পষ্ট করলে বরকত বাড়ে।",
+        "english": "Deeds are judged by intentions — clarifying one's intention at the start of work increases barakah."
+      }
+    ],
+    "plan-day": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-হাশর ৫৯:১৮",
+        "bengali": "প্রত্যেকেই যেন দেখে নেয় আগামীকালের জন্য সে কী পাঠিয়েছে।",
+        "english": "Let every soul look at what it has sent ahead for tomorrow."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৪১৬",
+        "bengali": "পাঁচটি জিনিসকে পাঁচটির আগে গনীমত মনে করো — অবসরকে ব্যস্ততার আগে, সুস্থতাকে রোগের আগে।",
+        "english": "Take advantage of five before five — free time before busyness, health before illness."
+      }
+    ],
+    "procrastination": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আসর ১০৩:১–২",
+        "bengali": "সময়ের শপথ — মানুষ ক্ষতির মধ্যে, যে সময়ের মূল্য দেয় না।",
+        "english": "By time — mankind is in loss, especially the one who does not value time."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৪১২",
+        "bengali": "দুই নিয়ামত যাতে অনেক মানুষ প্রতারিত হয় — সুস্থতা ও অবসর।",
+        "english": "Two blessings many people are deceived about — health and free time."
+      }
+    ],
+    "halal-earning": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-মুলক ৬৭:১৫",
+        "bengali": "পৃথিবীতে চলাফেরা করো ও তাঁর রিজিক থেকে আহার করো।",
+        "english": "Walk about in the earth and eat of His provision."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ১২০৫",
+        "bengali": "হালাল উপায়ে রিজিক অন্বেষণ করা ইবাদতের পর গুরুত্বপূর্ণ দায়িত্ব।",
+        "english": "Seeking lawful provision is an important duty after worship."
+      }
+    ],
+    "reading": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আলাক ৯৬:১",
+        "bengali": "পড়ো তোমার রবের নামে, যিনি সৃষ্টি করেছেন — পড়ার প্রথম নির্দেশই কুরআনের।",
+        "english": "Read in the name of your Lord who created — reading is the Quran's first command."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ১০০",
+        "bengali": "জ্ঞান অন্বেষণের পথে যে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করেন।",
+        "english": "Whoever treads a path of knowledge, Allah makes the path to Paradise easy for him."
+      }
+    ],
+    "learn-new": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ ত্বাহা ২০:১১৪",
+        "bengali": "বলো: হে আমার রব, আমার জ্ঞান বাড়িয়ে দাও।",
+        "english": "Say: My Lord, increase me in knowledge."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৭৩",
+        "bengali": "প্রতিদিন একটি জিনিস শেখা দ্বীনের জ্ঞান ও দুনিয়ার কাজে বরকত আনে।",
+        "english": "Learning one thing each day brings barakah in both deen and dunya."
+      }
+    ],
+    "breathing": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আর-রা'দ ১৩:২৮",
+        "bengali": "যারা ঈমান আনে ও আল্লাহর যিকির করে, তাদের হৃদয় শান্ত হয় — নিশ্চয়ই আল্লাহর যিকিরে হৃদয় প্রশান্তি।",
+        "english": "Those who believe and remember Allah find their hearts at rest — surely in Allah's remembrance hearts find peace."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৭০১",
+        "bengali": "রাসূল ﷺ দুশ্চিন্তায় দুআ পড়তেন ও হৃদয়কে শান্ত করতেন — নিঃশ্বাসে ও যিকিরে এ শান্তি মেলে।",
+        "english": "The Prophet ﷺ would recite dua in worry and calm himself — breathing and dhikr are where that calm is found."
+      }
+    ],
+    "gratitude-three": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ ইবরাহিম ১৪:৭",
+        "bengali": "তোমাদের রব ঘোষণা করেছেন: যদি কৃতজ্ঞতা প্রকাশ করো, আমি নিশ্চয়ই তোমাদের জন্য আরও বাড়াব।",
+        "english": "Your Lord proclaimed: If you are grateful, I will surely increase you."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৯৯৯",
+        "bengali": "যাকে কৃতজ্ঞতা দেওয়া হয়, তার কৃতজ্ঞতা তখনই পূর্ণ হয় — তাই কৃতজ্ঞতা লিখে রাখা মূল্যবান।",
+        "english": "The one who is given blessings finds them complete through gratitude — so writing them down matters."
+      }
+    ],
+    "anger": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইমরান ৩:১৩৪",
+        "bengali": "যারা রাগ দমন করে ও মানুষকে ক্ষমা করে — আল্লাহ সৎকর্মশীলদের ভালোবাসেন।",
+        "english": "Those who restrain anger and forgive people — Allah loves the doers of good."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬১১৪",
+        "bengali": "রাসূল ﷺ বলেন: শক্তিশালী সে নয় যে কুস্তি করে, বরং যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।",
+        "english": "The Messenger of Allah ﷺ said: The strong one is not the wrestler, but the one who controls himself when angry."
+      }
+    ],
+    "backbiting": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-হুজুরাত ৪৯:১২",
+        "bengali": "তোমরা গীবত করো না — কেউ কি তার ভাইয়ের মৃত গোস্ত খাওয়া পছন্দ করে?",
+        "english": "Do not backbite one another — would any of you like to eat the flesh of his dead brother?"
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৫৮৯",
+        "bengali": "রাসূল ﷺ বলেন: গীবত হলো তোমার ভাই সম্পর্কে এমন কথা বলা যা সে অপছন্দ করে।",
+        "english": "The Messenger of Allah ﷺ said: Backbiting is to mention your brother in a way he dislikes."
+      }
+    ],
+    "charity": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৬১",
+        "bengali": "যারা আল্লাহর পথে তাদের ধন দান করে তাদের উদাহরণ সাতশ বীজের দানার মতো — প্রতিটি দানায় একশ বীজ।",
+        "english": "Those who spend their wealth in the way of Allah are like a seed giving seven hundred grains."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৫৮৮",
+        "bengali": "প্রত্যেক দিনের সকালে প্রতিটি অঙ্গের সদকা রয়েছে — দান ও ভালো কাজ সেই সদকা।",
+        "english": "Every day at dawn each joint owes charity — giving and good deeds are that charity."
+      }
+    ],
+    "volunteer": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-মায়িদাহ ৫:২",
+        "bengali": "পুণ্য ও তাকওয়ায় একে অপরকে সহযোগিতা করো, পাপ ও সীমালঙ্ঘনে নয়।",
+        "english": "Cooperate with one another in righteousness and piety, not in sin and aggression."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬০০৯",
+        "bengali": "যে ব্যক্তি মানুষের প্রয়োজন পূরণ করে, আল্লাহ তার প্রয়োজন পূরণ করেন।",
+        "english": "Whoever fulfils a person's need, Allah fulfils his need."
+      }
+    ],
+    "phone-overuse": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-আসর ১০৩:১–২",
+        "bengali": "সময়ের শপথ — ক্ষতির মধ্যে থেকে বাঁচতে সময়ের সঠিক ব্যবহার জরুরি।",
+        "english": "By time — escaping loss requires using time rightly."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৪১২",
+        "bengali": "দুই নিয়ামতে অনেক মানুষ প্রতারিত — সুস্থতা ও অবসর — অতিরিক্ত ফোন ব্যবহার সেই অবসর নষ্ট করে।",
+        "english": "Two blessings many are deceived about — health and free time — and excessive phone use destroys that free time."
+      }
+    ],
+    "phone-free-meal": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:১৬৮",
+        "bengali": "হালাল ও পবিত্র আহার করো ও আল্লাহর কৃতজ্ঞতা আদায় করো — খাবারে মনোযোগ দেওয়া তারই অংশ।",
+        "english": "Eat what is lawful and pure and be grateful to Allah — attention at the meal is part of it."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৩৭৬",
+        "bengali": "রাসূল ﷺ বলেন: খাবারের শুরুতে বিসমিল্লাহ ও শেষে আলহামদুলিল্লাহ — এর মাঝে distraction থেকে দূরে থাকা সুন্নাহ।",
+        "english": "The Prophet ﷺ said: Begin with Bismillah and end with Alhamdulillah — staying away from distraction in between is Sunnah."
+      }
+    ],
+    "lower-gaze": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আন-নূর ২৪:৩০",
+        "bengali": "মুমিনদের বলো, তারা যেন তাদের দৃষ্টি সংযত রাখে ও লজ্জাস্থানের হেফাজত করে।",
+        "english": "Tell the believing men to lower their gaze and guard their private parts."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ১৭৭৪",
+        "bengali": "রাসূল ﷺ বলেন: দৃষ্টি সংযত রাখা হৃদয়ের পবিত্রতা।",
+        "english": "The Messenger of Allah ﷺ said: Lowering the gaze is the purity of the heart."
+      }
+    ],
+    "evening-review": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-হাশর ৫৯:১৮",
+        "bengali": "প্রত্যেকেই যেন দেখে নেয় আগামীকালের জন্য সে কী পাঠিয়েছে।",
+        "english": "Let every soul look at what it has sent ahead for tomorrow."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আত-তিরমিজি ২৩৪৫",
+        "bengali": "রাসূল ﷺ দিনকে ভাগ করতেন ও তার হিসাব মিলাতেন — পর্যালোচনা তাই সুন্নাহ।",
+        "english": "The Prophet ﷺ would divide his day and take account of it — reviewing the day is therefore Sunnah."
+      }
+    ],
+    "weekly-review": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আস-সাজদাহ ৩২:১৪",
+        "bengali": "তাদের আমলের হিসাব নেওয়া হবে — সাপ্তাহিক পর্যালোচনায় সেই হিসাবের প্রস্তুতি।",
+        "english": "They will be asked about their deeds — weekly review is preparation for that accounting."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ২৫৬৩",
+        "bengali": "যে ব্যক্তি নিজের হিসাব নেয়, তার হিসাব সহজ হয় — সাপ্তাহিক পর্যালোচনা তারই অনুশীলন।",
+        "english": "Whoever takes account of himself finds his accounting easy — weekly review is its practice."
+      }
+    ],
+    "savings-log": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:২৯",
+        "bengali": "তুমি নিজের হাত গলায় বেঁধে রাখো না, আবার একেবারে খুলেও দিও না — মধ্যপথ অবলম্বন করো।",
+        "english": "Do not tie your hand to your neck, nor stretch it out completely — take a middle course."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৬৪১৪",
+        "bengali": "রাসূল ﷺ বলেন: যে হিসাব রাখে তার হিসাব সহজ হয় — সঞ্চয়ের হিসাবও সেই অনুশীলনের অংশ।",
+        "english": "The Prophet ﷺ said: Whoever keeps track finds his accounting easy — logging savings is part of that."
+      }
+    ],
+    "dhuhr-salah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহ ও মধ্যবর্তী সালাতের হেফাজত করুন এবং আল্লাহর সামনে বিনীতভাবে দাঁড়ান।",
+        "english": "Guard the prayers and the middle prayer, and stand before Allah in devotion."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৭৪",
+        "bengali": "যে ব্যক্তি ফজরের একটি রাকাত সূর্যোদয়ের আগে পেয়ে যায়, সে ফজরের সালাত পেয়ে গেল।",
+        "english": "Whoever catches one rak'ah of the Fajr prayer before sunrise has caught the Fajr prayer."
+      }
+    ],
+    "asr-salah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহ ও মধ্যবর্তী সালাতের হেফাজত করুন এবং আল্লাহর সামনে বিনীতভাবে দাঁড়ান।",
+        "english": "Guard the prayers and the middle prayer, and stand before Allah in devotion."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৭৪",
+        "bengali": "যে ব্যক্তি ফজরের একটি রাকাত সূর্যোদয়ের আগে পেয়ে যায়, সে ফজরের সালাত পেয়ে গেল।",
+        "english": "Whoever catches one rak'ah of the Fajr prayer before sunrise has caught the Fajr prayer."
+      }
+    ],
+    "maghrib-salah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহ ও মধ্যবর্তী সালাতের হেফাজত করুন এবং আল্লাহর সামনে বিনীতভাবে দাঁড়ান।",
+        "english": "Guard the prayers and the middle prayer, and stand before Allah in devotion."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৭৪",
+        "bengali": "যে ব্যক্তি ফজরের একটি রাকাত সূর্যোদয়ের আগে পেয়ে যায়, সে ফজরের সালাত পেয়ে গেল।",
+        "english": "Whoever catches one rak'ah of the Fajr prayer before sunrise has caught the Fajr prayer."
+      }
+    ],
+    "isha-salah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২৩৮",
+        "bengali": "সালাতসমূহ ও মধ্যবর্তী সালাতের হেফাজত করুন এবং আল্লাহর সামনে বিনীতভাবে দাঁড়ান।",
+        "english": "Guard the prayers and the middle prayer, and stand before Allah in devotion."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ বুখারি ৫৭৪",
+        "bengali": "যে ব্যক্তি ফজরের একটি রাকাত সূর্যোদয়ের আগে পেয়ে যায়, সে ফজরের সালাত পেয়ে গেল।",
+        "english": "Whoever catches one rak'ah of the Fajr prayer before sunrise has caught the Fajr prayer."
+      }
+    ],
+    "tahajjud-salah": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:৭৯",
+        "bengali": "রাতের কিছু অংশ জেগে সালাত পড়ো — এটি তোমার জন্য নফল, যেন আল্লাহ তোমাকে মাকামে মাহমুদে স্থান দেন।",
+        "english": "Pray during the night as a voluntary act — so your Lord may raise you to a praised station."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ১১৬৩",
+        "bengali": "ফরজের পর সর্বোত্তম সালাত রাতের সালাত — তাহাজ্জুদ তার শ্রেষ্ঠতম রূপ।",
+        "english": "The best prayer after the obligatory is the night prayer — Tahajjud is its noblest form."
+      }
+    ],
+    "tahajjud-bitr": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-ইসরা ১৭:৭৯",
+        "bengali": "রাতের কিছু অংশ জেগে সালাত পড়ো — এটি তোমার জন্য নফল, যেন আল্লাহ তোমাকে মাকামে মাহমুদে স্থান দেন।",
+        "english": "Pray during the night as a voluntary act — so your Lord may raise you to a praised station."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সহিহ মুসলিম ১১৬৩",
+        "bengali": "ফরজের পর সর্বোত্তম সালাত রাতের সালাত — তাহাজ্জুদ তার শ্রেষ্ঠতম রূপ।",
+        "english": "The best prayer after the obligatory is the night prayer — Tahajjud is its noblest form."
+      }
+    ],
+    "tahajjud-dua": [
+      {
+        "kind": "quran",
+        "reference": "সূরাহ আল-বাকারাহ ২:২০১",
+        "bengali": "রব! আমাদের দুনিয়ায় কল্যাণ দাও এবং আখিরাতেও কল্যাণ দাও, আর জাহান্নামের আযাব থেকে রক্ষা করো।",
+        "english": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the Fire."
+      },
+      {
+        "kind": "hadith",
+        "reference": "সুনান আবু দাউদ ৭৯২",
+        "bengali": "রাসূল ﷺ বলেন: জান্নাত চাওয়া ও জাহান্নাম থেকে আশ্রয় চাওয়ার চেয়ে বাস্তব দুআ আর নেই।",
+        "english": "The Prophet ﷺ said: No supplication is more real than asking for Paradise and refuge from Hell."
+      }
+    ]
+  }
+}

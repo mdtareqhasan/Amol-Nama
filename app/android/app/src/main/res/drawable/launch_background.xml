@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AmolNama native launch splash: paper background + mosque portrait artwork.
+     Shown from process start until the Flutter engine draws its first frame,
+     then the in-app SplashScreen (same artwork) takes over for 4 seconds. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_background" />
+
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_bg" />
+    </item>
+</layer-list>
