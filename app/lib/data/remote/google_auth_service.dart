@@ -100,6 +100,15 @@ class GoogleAuthService {
         '(--dart-define=GOOGLE_SERVER_CLIENT_ID=...) অথবা google-services.json দিন।',
       );
     }
+    if (description.contains('28404') || description.contains('ID token')) {
+      return GoogleAuthException(
+        e.code.name,
+        'Google অ্যাকাউন্টের ID token পেতে ব্যর্থ হয়েছে (28404)। '
+        'অ্যাপটি বন্ধ করে আবার চেষ্টা করুন; বারবার হলে ফোন restart করুন, '
+        'অথবা Settings > Apps > Google Play services > Storage > Clear cache '
+        'করে আবার চেষ্টা করুন।',
+      );
+    }
     if (description.contains('Developer console') ||
         description.contains('28444')) {
       return GoogleAuthException(
@@ -115,15 +124,32 @@ class GoogleAuthService {
     );
   }
 
+  Future<GoogleSession> _signInOnce() async {
+    final account = await _signIn.authenticate(scopeHint: scopes);
+    // Ask for the API scopes right after authentication while we still have
+    // a user gesture; a null result means the user declined.
+    await account.authorizationClient.authorizeScopes(scopes);
+    return _toSession(account);
+  }
+
   Future<GoogleSession> signIn() async {
     await _ensureInitialized();
     try {
-      final account = await _signIn.authenticate(scopeHint: scopes);
-      // Ask for the API scopes right after authentication while we still have
-      // a user gesture; a null result means the user declined.
-      await account.authorizationClient.authorizeScopes(scopes);
-      return _toSession(account);
+      return await _signInOnce();
     } on GoogleSignInException catch (e) {
+      // Credential Manager ID-token failures (28404) are often transient:
+      // retry the whole flow once before surfacing the error.
+      final description = e.description ?? '';
+      final idTokenFailure =
+          description.contains('28404') || description.contains('ID token');
+      if (idTokenFailure && e.code != GoogleSignInExceptionCode.canceled) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        try {
+          return await _signInOnce();
+        } on GoogleSignInException catch (retryError) {
+          throw _friendly(retryError);
+        }
+      }
       throw _friendly(e);
     }
   }
