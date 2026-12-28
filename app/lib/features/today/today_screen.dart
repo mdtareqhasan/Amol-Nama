@@ -11,6 +11,19 @@ import '../../domain/models.dart';
 import '../common/islamic_art.dart';
 import '../common/paper_widgets.dart';
 import '../common/localized_text.dart';
+import '../history/history_screen.dart';
+import '../home/home_screen.dart';
+
+/// After a habit log mutation, refresh every derived view — the today
+/// checklist, history timeline/heatmap, analytics and home recent activity.
+/// Without this the family providers keep serving their pre-tick (often
+/// empty) cached results for the rest of the process lifetime.
+void _invalidateAfterLog(WidgetRef ref, DateTime date) {
+  ref.invalidate(dayViewProvider(date));
+  ref.invalidate(historyEventsProvider);
+  ref.invalidate(analyticsProvider);
+  ref.invalidate(homeRecentProvider);
+}
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -538,7 +551,7 @@ class _HabitRow extends ConsumerWidget {
                     date: day.date,
                   );
                 }
-                ref.invalidate(dayViewProvider(day.date));
+                _invalidateAfterLog(ref, day.date);
               },
             ),
             onLongPress: () => _openDetail(context, ref, status),
@@ -615,7 +628,7 @@ class _HabitRow extends ConsumerWidget {
           ? null
           : noteController.text.trim(),
     );
-    ref.invalidate(dayViewProvider(day.date));
+    _invalidateAfterLog(ref, day.date);
   }
 }
 
