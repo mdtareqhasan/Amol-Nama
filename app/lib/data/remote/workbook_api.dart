@@ -36,6 +36,13 @@ abstract class WorkbookApi {
   });
   Future<void> revokeAccess(String spreadsheetId, String email);
   Future<String?> findSpreadsheet(String title);
+
+  /// Allow interactive scope authorization (Google consent UI) during
+  /// user-initiated calls (manual sync / join / provision). Background
+  /// auto-sync must leave this off so no UI pops unexpectedly; a restored
+  /// session without cached scope tokens otherwise fails every API call
+  /// with 401 before even reaching Sheets/Drive permissions.
+  void setInteractiveAuth(bool enabled) {}
 }
 
 class WorkbookRef {
@@ -74,8 +81,12 @@ class GoogleWorkbookApi implements WorkbookApi {
   final GoogleAuthService _auth;
   final http.Client _baseClient;
   GoogleSession? _session;
+  bool _interactiveAuth = false;
 
   void attachSession(GoogleSession session) => _session = session;
+
+  @override
+  void setInteractiveAuth(bool enabled) => _interactiveAuth = enabled;
 
   Future<_Clients> _clients({bool prompt = false}) async {
     final session = _session;
@@ -85,7 +96,10 @@ class GoogleWorkbookApi implements WorkbookApi {
         statusCode: 401,
       );
     }
-    final headers = await _auth.authorizationHeaders(session, prompt: prompt);
+    final headers = await _auth.authorizationHeaders(
+      session,
+      prompt: prompt || _interactiveAuth,
+    );
     if (headers.isEmpty) {
       throw GoogleApiException(
         'Google অনুমতি প্রয়োজন — পুনরায় সংযোগ করুন',
@@ -430,6 +444,8 @@ class _AuthedClient extends http.BaseClient {
 /// In-memory stand-in used by tests and by the offline demo. It implements the
 /// same contract, including append-only rows and permission grants.
 class FakeWorkbookApi implements WorkbookApi {
+  @override
+  void setInteractiveAuth(bool enabled) {}
   FakeWorkbookApi({this.failNextAppends = 0});
 
   final Map<String, Map<String, List<List<Object?>>>> _books =

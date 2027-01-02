@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../core/strings.dart';
 import '../../core/theme/paper_theme.dart';
+import '../../data/remote/sync_service.dart';
 import '../../data/remote/workbook_api.dart';
 import '../../data/repository/amol_repository.dart';
 import '../../domain/analytics/analytics_engine.dart';
@@ -360,9 +361,16 @@ class _CreateGroupPanelState extends ConsumerState<_CreateGroupPanel> {
           .read(syncServiceProvider)
           .provision(title: name, mode: 'group', ownerEmail: session.email);
       ref.invalidate(spreadsheetIdProvider);
-      final outcome = await ref
-          .read(syncServiceProvider)
-          .sync(spreadsheetId: provisioned.spreadsheetId);
+      final api = ref.read(workbookApiProvider);
+      api.setInteractiveAuth(true);
+      SyncOutcome outcome;
+      try {
+        outcome = await ref
+            .read(syncServiceProvider)
+            .sync(spreadsheetId: provisioned.spreadsheetId);
+      } finally {
+        api.setInteractiveAuth(false);
+      }
       ref.invalidate(pendingSyncCountProvider);
       ref.invalidate(membersProvider);
       ref.invalidate(invitesProvider);
@@ -745,6 +753,11 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
       _busy = true;
       _message = null;
     });
+    // Joining is user-initiated: allow Google's scope-consent prompt here so
+    // a restored session without cached tokens can still read the sheet
+    // (instead of failing 401 before Drive permissions are even checked).
+    final api = ref.read(workbookApiProvider);
+    api.setInteractiveAuth(true);
     try {
       var targetSheet = sheetId;
       if (sheetId != null) {
@@ -812,6 +825,7 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
         setState(() => _message = e.toString().replaceFirst('Bad state: ', ''));
       }
     } finally {
+      api.setInteractiveAuth(false);
       if (mounted) setState(() => _busy = false);
     }
   }

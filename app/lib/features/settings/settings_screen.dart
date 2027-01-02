@@ -336,9 +336,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           );
       ref.invalidate(spreadsheetIdProvider);
       // Push everything already on the phone to the new sheet right away.
-      final outcome = await ref
-          .read(syncServiceProvider)
-          .sync(spreadsheetId: provisioned.spreadsheetId);
+      // User-initiated: allow the Google consent prompt if scope tokens are
+      // not cached (restored sessions have none until first authorization).
+      final api = ref.read(workbookApiProvider);
+      api.setInteractiveAuth(true);
+      SyncOutcome outcome;
+      try {
+        outcome = await ref
+            .read(syncServiceProvider)
+            .sync(spreadsheetId: provisioned.spreadsheetId);
+      } finally {
+        api.setInteractiveAuth(false);
+      }
       ref.invalidate(pendingSyncCountProvider);
       if (mounted) {
         setState(
@@ -368,9 +377,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _message = null;
     });
     ref.read(syncStatusProvider.notifier).set(SyncState.syncing);
-    final outcome = await ref
-        .read(syncServiceProvider)
-        .sync(spreadsheetId: sheetId);
+    // Manual sync: allow interactive scope authorization (consent prompt)
+    // when no cached token exists, instead of failing with 401.
+    final api = ref.read(workbookApiProvider);
+    api.setInteractiveAuth(true);
+    SyncOutcome outcome;
+    try {
+      outcome = await ref
+          .read(syncServiceProvider)
+          .sync(spreadsheetId: sheetId);
+    } finally {
+      api.setInteractiveAuth(false);
+    }
     ref
         .read(syncStatusProvider.notifier)
         .set(ref.read(syncServiceProvider).state);
