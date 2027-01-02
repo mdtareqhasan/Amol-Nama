@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../core/localization.dart';
-import '../../core/strings.dart';
 import '../../core/theme/paper_theme.dart';
 import '../../data/remote/sync_service.dart';
 import '../../data/remote/workbook_api.dart';
@@ -158,7 +157,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        '${t(context, 'settings.syncStatus')}: ${bnDate(ref.read(syncServiceProvider).lastSyncedAt!)}',
+                        '${t(context, 'settings.syncStatus')}: ${dateIn(context, ref.read(syncServiceProvider).lastSyncedAt!)}',
                         style: const TextStyle(
                           color: PaperPalette.textSecondary,
                         ),

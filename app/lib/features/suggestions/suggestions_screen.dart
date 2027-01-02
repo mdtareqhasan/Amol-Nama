@@ -46,9 +46,9 @@ class SuggestionsScreen extends ConsumerWidget {
               .where((s) => !dismissed.contains(s.id))
               .toList();
           if (visible.isEmpty) {
-            return const EmptyState(
-              title: 'এখন কোনো পরামর্শ নেই',
-              message: 'আরও কয়েক দিন আমল লিখলে নতুন পরামর্শ দেখা যাবে।',
+            return EmptyState(
+              title: t(context, 'suggestions.emptyTitle'),
+              message: t(context, 'suggestions.emptyMessage'),
             );
           }
           return ListView.separated(
@@ -163,9 +163,15 @@ class _SuggestionCard extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(suggestion.message),
           const SizedBox(height: 10),
-          _Fact(label: 'কেন দেখানো হচ্ছে', value: suggestion.reason),
-          _Fact(label: 'তথ্যের সময়সীমা', value: suggestion.dataWindow),
-          _Fact(label: 'সীমাবদ্ধতা', value: suggestion.limitations),
+          _Fact(label: t(context, 'suggestions.why'), value: suggestion.reason),
+          _Fact(
+            label: t(context, 'suggestions.dataWindow'),
+            value: suggestion.dataWindow,
+          ),
+          _Fact(
+            label: t(context, 'suggestions.limitations'),
+            value: suggestion.limitations,
+          ),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -174,7 +180,7 @@ class _SuggestionCard extends ConsumerWidget {
                 onPressed: () => ref
                     .read(dismissedSuggestionsProvider.notifier)
                     .dismiss(suggestion.id),
-                child: const Text('আপাতত বন্ধ রাখুন'),
+                child: Text(t(context, 'suggestions.dismissLater')),
               ),
             ],
           ),

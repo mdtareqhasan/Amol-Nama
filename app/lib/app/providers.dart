@@ -361,5 +361,9 @@ final suggestionsProvider =
           .habits(activeOnly: true);
       return ref
           .watch(suggestionEngineProvider)
-          .build(summary, activeHabitCount: habits.length);
+          .build(
+            summary,
+            activeHabitCount: habits.length,
+            languageCode: ref.watch(languageProvider),
+          );
     });

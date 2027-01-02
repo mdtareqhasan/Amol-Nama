@@ -3,13 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
-import '../../core/strings.dart';
+import '../../core/localization.dart';
 import '../../core/theme/paper_theme.dart';
 import '../../data/remote/sync_service.dart';
-import '../../data/remote/workbook_api.dart';
 import '../../data/repository/amol_repository.dart';
 import '../../domain/analytics/analytics_engine.dart';
 import '../../domain/models.dart';
+import '../common/localized_text.dart';
 import '../common/paper_widgets.dart';
 import '../history/history_screen.dart';
 import '../home/home_screen.dart';
@@ -42,8 +42,8 @@ class GroupScreen extends ConsumerWidget {
               groupName,
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            const Text(
-              'একসাথে ভালো কাজের পথে।',
+            Text(
+              t(context, 'group.subtitle'),
               style: TextStyle(fontSize: 12, color: PaperPalette.textSecondary),
             ),
           ],
@@ -51,7 +51,7 @@ class GroupScreen extends ConsumerWidget {
         actions: <Widget>[
           if (me?.isAdmin ?? false)
             IconButton(
-              tooltip: 'দলের নাম বদলান',
+              tooltip: t(context, 'group.renameTooltip'),
               onPressed: () => _renameGroup(context, ref, groupName),
               icon: const Icon(Icons.edit_outlined),
             ),
@@ -77,30 +77,30 @@ class GroupScreen extends ConsumerWidget {
                         SizedBox(
                           width: 170,
                           child: StatTile(
-                            label: 'দলের সম্পন্নের হার',
-                            value: bnPercent(summary.completionRate),
+                            label: t(context, 'group.completionRate'),
+                            value: percentIn(context, summary.completionRate),
                             accent: true,
                           ),
                         ),
                         SizedBox(
                           width: 170,
                           child: StatTile(
-                            label: 'সক্রিয় সদস্য',
-                            value: bnNumber(active.length),
+                            label: t(context, 'group.activeMembers'),
+                            value: numberIn(context, active.length),
                           ),
                         ),
                         SizedBox(
                           width: 170,
                           child: StatTile(
-                            label: 'অপেক্ষমাণ',
-                            value: bnNumber(pending.length),
+                            label: t(context, 'group.pendingMembers'),
+                            value: numberIn(context, pending.length),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     PaperSection(
-                      title: 'সদস্যদের অগ্রগতি',
+                      title: t(context, 'group.memberProgress'),
                       child: Column(
                         children: summary.memberStats
                             .map(
@@ -113,10 +113,10 @@ class GroupScreen extends ConsumerWidget {
                                 ),
                                 title: Text(stat.member.displayName),
                                 subtitle: Text(
-                                  '${bnNumber(stat.successes)}/${bnNumber(stat.expected)} সম্পন্ন',
+                                  '${numberIn(context, stat.successes)}/${numberIn(context, stat.expected)} ${t(context, 'home.completedOf')}',
                                 ),
                                 trailing: Text(
-                                  bnPercent(stat.rate),
+                                  percentIn(context, stat.rate),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -136,20 +136,23 @@ class GroupScreen extends ConsumerWidget {
               // (the group Sheet lives in the admin's Drive). Once signed
               // in without a workbook yet, offer one-tap group creation.
               if (session == null)
-                const PaperSection(
-                  title: 'Google সংযোগ',
+                PaperSection(
+                  title: t(context, 'settings.google'),
                   child: _GoogleGatePanel(),
                 )
               else if (spreadsheetId == null)
-                const PaperSection(
-                  title: 'দল তৈরি করুন',
+                PaperSection(
+                  title: t(context, 'group.createGroup'),
                   child: _CreateGroupPanel(),
                 ),
               if ((me?.isAdmin ?? false) && spreadsheetId != null) ...<Widget>[
-                PaperSection(title: 'আমন্ত্রণ', child: const _InvitePanel()),
+                PaperSection(
+                  title: t(context, 'group.invite'),
+                  child: const _InvitePanel(),
+                ),
                 if (pending.isNotEmpty)
                   PaperSection(
-                    title: 'অনুমোদনের অপেক্ষায়',
+                    title: t(context, 'group.pendingTitle'),
                     child: Column(
                       children: pending
                           .map((m) => _PendingTile(member: m))
@@ -158,27 +161,27 @@ class GroupScreen extends ConsumerWidget {
                   ),
               ],
               PaperSection(
-                title: 'আমার প্রোফাইল',
+                title: t(context, 'group.myProfile'),
                 child: me == null
-                    ? const Text('সাইন-ইন করা হয়নি।')
+                    ? Text(t(context, 'settings.notSignedIn'))
                     : ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.person_outline),
                         title: Text(me.displayName),
                         subtitle: Text(
-                          '${me.email} • ${me.role == 'admin' ? 'প্রশাসক' : 'সদস্য'}',
+                          '${me.email} • ${me.role == 'admin' ? t(context, 'settings.admin') : t(context, 'settings.member')}',
                         ),
                         trailing: TextButton(
                           onPressed: () => ref
                               .read(reportMemberProvider.notifier)
                               .set(me.memberId),
-                          child: const Text('নিজের তথ্য'),
+                          child: Text(t(context, 'group.ownInfo')),
                         ),
                       ),
               ),
               if (me?.isAdmin ?? false)
                 PaperSection(
-                  title: 'সদস্য ব্যবস্থাপনা',
+                  title: t(context, 'group.management'),
                   child: Column(
                     children: active
                         .map(
@@ -208,20 +211,20 @@ class GroupScreen extends ConsumerWidget {
     final name = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('দলের নাম'),
+        title: Text(t(context, 'group.rename')),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: const InputDecoration(labelText: 'দলের নাম'),
+          decoration: InputDecoration(labelText: t(context, 'group.rename')),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('বাতিল'),
+            child: Text(t(context, 'today.cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-            child: const Text('সংরক্ষণ'),
+            child: Text(t(context, 'common.save')),
           ),
         ],
       ),
@@ -236,7 +239,8 @@ class GroupScreen extends ConsumerWidget {
 
 final groupNameProvider = FutureProvider<String>((ref) async {
   final repo = ref.watch(repositoryProvider);
-  return await repo.getSetting(AmolRepository.groupNameKey) ?? 'আমার দল';
+  return await repo.getSetting(AmolRepository.groupNameKey) ??
+      L10n.t('group.defaultName', ref.watch(languageProvider));
 });
 
 /// Shown on the Group tab when no Google session exists: personal use stays
@@ -259,14 +263,16 @@ class _GoogleGatePanelState extends ConsumerState<_GoogleGatePanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
-            'দল ব্যবহার করতে Gmail দিয়ে সংযোগ করুন। ব্যক্তিগত আমল ট্র্যাকিংয়ের জন্য কোনো লগইন লাগবে না — সেটা এই ফোনেই থাকে।',
-          ),
+          Text(t(context, 'group.gateText')),
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _busy ? null : _connect,
             icon: const Icon(Icons.login),
-            label: Text(_busy ? 'সংযোগ হচ্ছে...' : 'Gmail দিয়ে সংযোগ করুন'),
+            label: Text(
+              _busy
+                  ? t(context, 'group.connecting')
+                  : t(context, 'group.connectGmail'),
+            ),
           ),
           if (_error != null) ...<Widget>[
             const SizedBox(height: 8),
@@ -318,19 +324,21 @@ class _CreateGroupPanelState extends ConsumerState<_CreateGroupPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
-            'নতুন Google Sheet তৈরি হবে আপনার Drive-এ। এই ফোনে আগের সব আমল, লগ ও নোট শীটে sync হয়ে যাবে।',
-          ),
+          Text(t(context, 'group.createHint')),
           const SizedBox(height: 10),
           TextField(
             controller: _name,
-            decoration: const InputDecoration(labelText: 'দলের নাম'),
+            decoration: InputDecoration(labelText: t(context, 'group.rename')),
           ),
           const SizedBox(height: 10),
           FilledButton.icon(
             onPressed: _busy ? null : _create,
             icon: const Icon(Icons.cloud_upload_outlined),
-            label: Text(_busy ? 'তৈরি হচ্ছে...' : 'দল তৈরি করুন'),
+            label: Text(
+              _busy
+                  ? t(context, 'group.creating')
+                  : t(context, 'group.createGroup'),
+            ),
           ),
           if (_message != null) ...<Widget>[
             const SizedBox(height: 8),
@@ -377,8 +385,8 @@ class _CreateGroupPanelState extends ConsumerState<_CreateGroupPanel> {
       if (!mounted) return;
       setState(
         () => _message = outcome.ok
-            ? 'দল তৈরি হয়েছে — সব ডেটা শীটে sync হয়েছে।'
-            : 'দল তৈরি হয়েছে, কিন্তু sync ব্যর্থ হয়েছে: ${outcome.error}',
+            ? t(context, 'group.createdSynced')
+            : '${t(context, 'group.createdSyncFailed')}: ${outcome.error}',
       );
     } catch (e) {
       if (mounted) setState(() => _message = '$e');
@@ -406,7 +414,7 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          'লিংকটি সদস্যের অ্যাপে পাঠান। প্রথমে সদস্যের Gmail-এ এই Sheet-এর access দিন (Drive থেকে Share), তারপর সদস্য লিংক পেস্ট করে যোগের অনুরোধ পাঠাবে — আপনি এখান থেকে অনুমোদন করলেই writer access দেওয়া হবে।',
+          t(context, 'group.inviteHint'),
           style: Theme.of(
             context,
           ).textTheme.bodySmall?.copyWith(color: PaperPalette.inkSoft),
@@ -415,7 +423,11 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
         FilledButton.tonalIcon(
           onPressed: _busy ? null : _create,
           icon: const Icon(Icons.link),
-          label: Text(_busy ? 'তৈরি হচ্ছে...' : 'আমন্ত্রণ লিংক তৈরি করুন'),
+          label: Text(
+            _busy
+                ? t(context, 'group.creating')
+                : t(context, 'group.createInviteLink'),
+          ),
         ),
         if (_link != null)
           Padding(
@@ -433,13 +445,13 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'লিংক কপি করুন',
+                  tooltip: t(context, 'group.copyLink'),
                   icon: const Icon(Icons.copy),
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: _link!));
                     if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('আমন্ত্রণ লিংক কপি হয়েছে')),
+                      SnackBar(content: Text(t(context, 'group.linkCopied'))),
                     );
                   },
                 ),
@@ -456,9 +468,11 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.mail_outline),
                     title: Text(
-                      '${invite.status == 'active' ? 'সক্রিয়' : 'বাতিল'} • ব্যবহার ${bnNumber(invite.uses)}/${bnNumber(invite.maxUses)}',
+                      '${invite.status == 'active' ? t(context, 'group.inviteActive') : t(context, 'group.inviteRevoked')} • ${t(context, 'group.uses')} ${numberIn(context, invite.uses)}/${numberIn(context, invite.maxUses)}',
                     ),
-                    subtitle: Text('মেয়াদ: ${bnDate(invite.expiresAt)}'),
+                    subtitle: Text(
+                      '${t(context, 'group.expiryPrefix')}: ${dateIn(context, invite.expiresAt)}',
+                    ),
                     trailing: invite.status == 'active'
                         ? TextButton(
                             onPressed: () async {
@@ -467,7 +481,7 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
                                   .revokeInvite(invite.inviteId);
                               ref.invalidate(invitesProvider);
                             },
-                            child: const Text('বাতিল'),
+                            child: Text(t(context, 'group.revoke')),
                           )
                         : null,
                   ),
@@ -562,7 +576,7 @@ class _PendingTile extends ConsumerWidget {
                     await ref.read(repositoryProvider).rejectMember(member);
                     ref.invalidate(membersProvider);
                   },
-                  child: const Text('প্রত্যাখ্যান'),
+                  child: Text(t(context, 'group.reject')),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
@@ -581,7 +595,7 @@ class _PendingTile extends ConsumerWidget {
                     await repo.approveMember(member);
                     ref.invalidate(membersProvider);
                   },
-                  child: const Text('অনুমোদন'),
+                  child: Text(t(context, 'group.approve')),
                 ),
               ],
             ),
@@ -626,7 +640,7 @@ class _MemberTile extends ConsumerWidget {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   Text(
-                    '${member.email} • ${member.isAdmin ? 'প্রশাসক' : 'সদস্য'}',
+                    '${member.email} • ${member.isAdmin ? t(context, 'settings.admin') : t(context, 'settings.member')}',
                     style: const TextStyle(
                       color: PaperPalette.textSecondary,
                       fontSize: 12,
@@ -658,10 +672,19 @@ class _MemberTile extends ConsumerWidget {
                   }
                   ref.invalidate(membersProvider);
                 },
-                itemBuilder: (context) => const <PopupMenuEntry<String>>[
-                  PopupMenuItem(value: 'admin', child: Text('প্রশাসক করুন')),
-                  PopupMenuItem(value: 'member', child: Text('সদস্য করুন')),
-                  PopupMenuItem(value: 'remove', child: Text('সরিয়ে দিন')),
+                itemBuilder: (context) => <PopupMenuEntry<String>>[
+                  PopupMenuItem(
+                    value: 'admin',
+                    child: Text(t(context, 'group.makeAdmin')),
+                  ),
+                  PopupMenuItem(
+                    value: 'member',
+                    child: Text(t(context, 'group.makeMember')),
+                  ),
+                  PopupMenuItem(
+                    value: 'remove',
+                    child: Text(t(context, 'group.removeMember')),
+                  ),
                 ],
               ),
           ],
@@ -692,23 +715,29 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
   @override
   Widget build(BuildContext context) {
     return PaperSection(
-      title: 'আমন্ত্রণ লিংক দিয়ে যোগ দিন',
+      title: t(context, 'group.joinTitle'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const Text(
-            'প্রশাসকের পাঠানো আমন্ত্রণ লিংকটি এখানে পেস্ট করুন। যোগ হলে আপনার ফোনের সব আমল ও লগ দলের Sheet-এ sync হবে।',
+          Text(
+            t(context, 'group.joinHint'),
             style: TextStyle(color: PaperPalette.textSecondary, fontSize: 13),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _link,
-            decoration: const InputDecoration(labelText: 'আমন্ত্রণ লিংক / কোড'),
+            decoration: InputDecoration(
+              labelText: t(context, 'group.joinLinkLabel'),
+            ),
           ),
           const SizedBox(height: 8),
           FilledButton.tonal(
             onPressed: _busy ? null : _join,
-            child: Text(_busy ? 'যোগ দেওয়া হচ্ছে...' : 'যোগ দেওয়ার অনুরোধ'),
+            child: Text(
+              _busy
+                  ? t(context, 'group.joining')
+                  : t(context, 'group.joinButton'),
+            ),
           ),
           if (_message != null)
             Padding(
@@ -735,6 +764,19 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
   }
 
   Future<void> _join() async {
+    // Capture localized texts up front: the method awaits several times and
+    // must not touch BuildContext afterwards.
+    final invalidLinkText = t(context, 'group.joinInvalidLink');
+    final expiredText = t(context, 'group.linkExpired');
+    final readFailedText = t(context, 'group.joinReadFailed');
+    final askAccessText = t(context, 'group.askAdminAccess');
+    final tryAgainText = t(context, 'group.tryAgain');
+    final alreadyMemberText = t(context, 'group.alreadyMember');
+    final sentSyncedText = t(context, 'group.requestSentSynced');
+    final requestCreatedText = t(context, 'group.requestCreated');
+    final tellAdminText = t(context, 'group.tellAdminGmail');
+    final afterAccessText = t(context, 'group.afterAccessSync');
+    final sentOnlyText = t(context, 'group.requestSentOnly');
     final repo = ref.read(repositoryProvider);
     final me = await repo.currentMember();
     if (me == null) return;
@@ -746,7 +788,7 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
             ? raw
             : null);
     if (token == null || token.isEmpty) {
-      setState(() => _message = 'সঠিক আমন্ত্রণ লিংক বা কোড দিন।');
+      setState(() => _message = invalidLinkText);
       return;
     }
     setState(() {
@@ -774,8 +816,9 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
         if (!pullOutcome.ok) {
           setState(
             () => _message =
-                'শীটটি পড়া যায়নি (${pullOutcome.error})। প্রশাসককে বলুন আপনার '
-                'এই Gmail-এ Sheet-এর access দিতে: ${me.email} — তারপর আবার চেষ্টা করুন।',
+                '$readFailedText (${pullOutcome.error}). '
+                '$askAccessText: ${me.email} — '
+                '$tryAgainText',
           );
           return;
         }
@@ -788,7 +831,7 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
         final membersNow = await repo.members();
         if (previousSheet == sheetId &&
             membersNow.any((m) => m.memberId == me.memberId && m.isActive)) {
-          setState(() => _message = 'আপনি ইতিমধ্যে এই দলের সদস্য।');
+          setState(() => _message = alreadyMemberText);
           return;
         }
       } else {
@@ -814,27 +857,26 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
             .sync(spreadsheetId: targetSheet);
         _invalidateGroupData();
         message = outcome.ok
-            ? 'যোগ দেওয়ার অনুরোধ পাঠানো হয়েছে এবং আপনার সব ডেটা শীটে sync হয়েছে। প্রশাসকের অনুমোদনের অপেক্ষায় থাকুন।'
-            : 'অনুরোধ তৈরি হয়েছে। প্রশাসককে আপনার Gmail জানান (${me.email}) — তিনি access + অনুমোদন দিলে Settings থেকে আবার Sync করলেই সব ডেটা শীটে যাবে এবং তিনি অনুরোধটি দেখতে পাবেন।';
+            ? sentSyncedText
+            : '$requestCreatedText $tellAdminText (${me.email}) — $afterAccessText';
       } else {
-        message = 'অনুরোধ তৈরি হয়েছে। প্রশাসকের অনুমোদনের অপেক্ষায় থাকুন।';
+        message = sentOnlyText;
       }
       if (mounted) setState(() => _message = message);
     } catch (e) {
       if (mounted) {
-        setState(() => _message = e.toString().replaceFirst('Bad state: ', ''));
+        setState(() {
+          final raw = e.toString().replaceFirst('Bad state: ', '');
+          _message = raw.contains('সঠিক নয়')
+              ? invalidLinkText
+              : raw.contains('মেয়াদ শেষ')
+              ? expiredText
+              : raw;
+        });
       }
     } finally {
       api.setInteractiveAuth(false);
       if (mounted) setState(() => _busy = false);
     }
   }
-}
-
-/// Small helper used by the settings screen to show workbook status.
-String workbookStatusLabel(String? spreadsheetId, WorkbookApi api) {
-  if (spreadsheetId == null) return 'এখনো কোনো Google Sheet সংযুক্ত নেই';
-  return api is GoogleWorkbookApi
-      ? 'Google Sheet সংযুক্ত আছে'
-      : 'ডেমো মোড (স্থানীয় কপি)';
 }

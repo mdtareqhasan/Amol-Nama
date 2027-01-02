@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../core/localization.dart';
-import '../../core/strings.dart';
 import '../../core/theme/paper_theme.dart';
 import '../../domain/analytics/analytics_engine.dart';
 import '../../domain/models.dart';
@@ -269,6 +268,7 @@ final historyEventsProvider = FutureProvider.family<List<HistoryEntry>, DateTime
   month,
 ) async {
   final repo = ref.watch(repositoryProvider);
+  final languageCode = ref.watch(languageProvider);
   final habits = {for (final h in await repo.habits()) h.id: h};
   final events = await repo.logEvents(limit: 300);
   return events
@@ -280,7 +280,9 @@ final historyEventsProvider = FutureProvider.family<List<HistoryEntry>, DateTime
       .map(
         (e) => HistoryEntry(
           date: e.date,
-          title: habits[e.habitId]?.title ?? '(মুছে ফেলা আমল)',
+          title:
+              habits[e.habitId]?.title ??
+              L10n.t('history.deletedAmol', languageCode),
           titleEn: habits[e.habitId]?.titleEn,
           status: parseStatus(e.status),
           note: e.note,
@@ -413,7 +415,8 @@ class _Heatmap extends ConsumerWidget {
                 onTap: () =>
                     ref.read(selectedDateProvider.notifier).set(point.date),
                 child: Tooltip(
-                  message: '${bnDate(point.date)} — ${bnPercent(point.rate)}',
+                  message:
+                      '${dateIn(context, point.date)} — ${percentIn(context, point.rate)}',
                   child: Container(
                     width: 38,
                     height: 38,
@@ -430,7 +433,7 @@ class _Heatmap extends ConsumerWidget {
                       ),
                     ),
                     child: Text(
-                      bnNumber(point.date.day),
+                      numberIn(context, point.date.day),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: formatDay(point.date) == formatDay(selected)
@@ -471,8 +474,8 @@ class _Heatmap extends ConsumerWidget {
             const SizedBox(height: 8),
             Row(
               children: <Widget>[
-                const Text(
-                  'কম',
+                Text(
+                  t(context, 'history.less'),
                   style: TextStyle(
                     fontSize: 11,
                     color: PaperPalette.textSecondary,
@@ -490,8 +493,8 @@ class _Heatmap extends ConsumerWidget {
                     ),
                   ),
                 const SizedBox(width: 6),
-                const Text(
-                  'বেশি',
+                Text(
+                  t(context, 'history.more'),
                   style: TextStyle(
                     fontSize: 11,
                     color: PaperPalette.textSecondary,

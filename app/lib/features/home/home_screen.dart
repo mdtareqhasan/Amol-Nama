@@ -15,6 +15,41 @@ import '../history/history_screen.dart';
 /// Home dashboard: greeting, hero, today's progress, quick actions, weekly
 /// consistency, a verified daily reminder and recent activity. Everything is
 /// derived from the existing providers / reference dataset — no new storage.
+/// Top-right বাংলা/English switch on Home (replaces the old bell button):
+/// shows the language you can switch TO, and persists via [languageProvider].
+class _LanguageToggle extends ConsumerWidget {
+  const _LanguageToggle();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final code = ref.watch(languageProvider);
+    final isEn = code == english;
+    return Tooltip(
+      message: isEn ? 'বাংলা' : 'English',
+      child: Container(
+        decoration: BoxDecoration(
+          color: PaperPalette.cardWhite,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: PaperPalette.border),
+        ),
+        child: TextButton(
+          style: TextButton.styleFrom(
+            foregroundColor: PaperPalette.emerald,
+            minimumSize: const Size(52, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+          ),
+          onPressed: () =>
+              ref.read(languageProvider.notifier).set(isEn ? bengali : english),
+          child: Text(
+            isEn ? 'বাংলা' : 'EN',
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -44,8 +79,7 @@ class HomeScreen extends ConsumerWidget {
               greeting: t(context, 'home.greeting'),
               name: member?.displayName ?? t(context, 'app.title'),
               avatarLabel: member?.displayName,
-              bellBadge: true,
-              onBell: () => context.go('/suggestions'),
+              trailingAction: const _LanguageToggle(),
             ),
             const SizedBox(height: 6),
             Padding(
@@ -562,13 +596,16 @@ class _RecentTile extends StatelessWidget {
 /// Latest raw log events with habit titles, for the home recent-activity card.
 final homeRecentProvider = FutureProvider<List<HistoryEntry>>((ref) async {
   final repo = ref.watch(repositoryProvider);
+  final languageCode = ref.watch(languageProvider);
   final habits = {for (final h in await repo.habits()) h.id: h};
   final events = await repo.logEvents(limit: 3);
   return events
       .map(
         (e) => HistoryEntry(
           date: e.date,
-          title: habits[e.habitId]?.title ?? '(মুছে ফেলা আমল)',
+          title:
+              habits[e.habitId]?.title ??
+              L10n.t('history.deletedAmol', languageCode),
           titleEn: habits[e.habitId]?.titleEn,
           status: parseStatus(e.status),
           note: e.note,

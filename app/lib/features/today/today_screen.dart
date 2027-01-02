@@ -215,7 +215,14 @@ class TodayScreen extends ConsumerWidget {
   /// Catalog amol store the Bengali category title on the row, so map the row
   /// back to its catalog id before picking the heading for the active language.
   String _groupTitle(Habit habit, HabitCatalog catalog, String languageCode) {
-    if (!habit.id.startsWith('cat:')) return habit.category;
+    if (!habit.id.startsWith('cat:')) {
+      // Hand-made amol store the (Bengali) category name chosen in the sheet;
+      // show its catalog translation when it matches a known category.
+      for (final c in catalog.categories) {
+        if (c.title == habit.category) return c.titleFor(languageCode);
+      }
+      return habit.category;
+    }
     for (final item in catalog.habits) {
       if ('cat:${item.id}' == habit.id) {
         return catalog.categoryTitleFor(item.categoryId, languageCode);
@@ -817,7 +824,12 @@ class _AddHabitSheetState extends ConsumerState<AddHabitSheet> {
                 labelText: t(context, 'today.category'),
               ),
               items: _categories
-                  .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                  .map(
+                    (c) => DropdownMenuItem(
+                      value: c,
+                      child: Text(_categoryLabel(c)),
+                    ),
+                  )
                   .toList(),
               onChanged: (value) =>
                   setState(() => _category = value ?? _category),
@@ -877,6 +889,19 @@ class _AddHabitSheetState extends ConsumerState<AddHabitSheet> {
     );
   }
 
+  /// Stored category values are Bengali names; display the catalog's
+  /// translation for the active language when one matches.
+  String _categoryLabel(String stored) {
+    final languageCode = AppLanguage.of(context);
+    final catalog = ref.read(habitCatalogProvider).value;
+    if (catalog != null) {
+      for (final c in catalog.categories) {
+        if (c.title == stored) return c.titleFor(languageCode);
+      }
+    }
+    return stored;
+  }
+
   Future<void> _submit() async {
     final repo = ref.read(repositoryProvider);
     final member = await repo.currentMember();
@@ -889,7 +914,9 @@ class _AddHabitSheetState extends ConsumerState<AddHabitSheet> {
       ownerMemberId: member.memberId,
       polarity: _polarity,
       target: _target.text.trim().isEmpty ? 'প্রতিদিন' : _target.text.trim(),
-      targetEn: _targetEn.text.trim().isEmpty ? null : _targetEn.text.trim(),
+      targetEn: _targetEn.text.trim().isEmpty
+          ? (_target.text.trim().isEmpty ? 'Daily' : null)
+          : _targetEn.text.trim(),
       frequency: _frequency,
     );
     final date = ref.read(selectedDateProvider);

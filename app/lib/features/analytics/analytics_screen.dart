@@ -51,11 +51,13 @@ class AnalyticsScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: DropdownButtonFormField<String?>(
                 initialValue: memberId,
-                decoration: const InputDecoration(labelText: 'সদস্য'),
+                decoration: InputDecoration(
+                  labelText: t(context, 'analytics.member'),
+                ),
                 items: <DropdownMenuItem<String?>>[
-                  const DropdownMenuItem<String?>(
+                  DropdownMenuItem<String?>(
                     value: null,
-                    child: Text('সবাই (দলগত)'),
+                    child: Text(t(context, 'analytics.everyoneGroup')),
                   ),
                   ...members
                       .where((m) => m.isActive)
@@ -78,7 +80,7 @@ class AnalyticsScreen extends ConsumerWidget {
                 _SummaryGrid(summary: summary),
                 const SizedBox(height: 12),
                 PaperSection(
-                  title: 'সম্পন্নের ধারা',
+                  title: t(context, 'analytics.trend'),
                   child: PremiumCard(
                     child: SizedBox(
                       height: 200,
@@ -87,7 +89,7 @@ class AnalyticsScreen extends ConsumerWidget {
                   ),
                 ),
                 PaperSection(
-                  title: 'উন্নতির গ্রাফ',
+                  title: t(context, 'analytics.improvement'),
                   child: PremiumCard(
                     child: SizedBox(
                       height: 180,
@@ -96,20 +98,20 @@ class AnalyticsScreen extends ConsumerWidget {
                   ),
                 ),
                 PaperSection(
-                  title: 'বিভাগভিত্তিক হার',
+                  title: t(context, 'analytics.byCategory'),
                   child: PremiumCard(child: _CategoryBars(summary: summary)),
                 ),
                 PaperSection(
-                  title: 'আমলভিত্তিক পারফরম্যান্স',
+                  title: t(context, 'analytics.performance'),
                   child: _Performance(summary: summary),
                 ),
                 if (summary.memberStats.length > 1)
                   PaperSection(
-                    title: 'সদস্যভিত্তিক তুলনা',
+                    title: t(context, 'analytics.byMember'),
                     child: _MemberBars(summary: summary),
                   ),
                 PaperSection(
-                  title: 'আমলভিত্তিক বিবরণ',
+                  title: t(context, 'analytics.amolDetails'),
                   child: _HabitList(summary: summary),
                 ),
               ],
@@ -135,7 +137,12 @@ class _RangeBar extends ConsumerWidget {
       children: <Widget>[
         SegmentedButton<ReportKind>(
           segments: ReportKind.values
-              .map((k) => ButtonSegment(value: k, label: Text(k.bn)))
+              .map(
+                (k) => ButtonSegment(
+                  value: k,
+                  label: Text(reportKindLabel(k, AppLanguage.of(context))),
+                ),
+              )
               .toList(),
           selected: <ReportKind>{kind},
           onSelectionChanged: (s) =>
@@ -152,7 +159,7 @@ class _RangeBar extends ConsumerWidget {
             ),
             Expanded(
               child: Text(
-                '${bnDate(range.start)} — ${bnDate(range.end)}',
+                '${dateIn(context, range.start)} — ${dateIn(context, range.end)}',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
@@ -190,27 +197,38 @@ class _SummaryGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final tiles = <Widget>[
       StatTile(
-        label: 'সম্পন্নের হার',
-        value: bnPercent(summary.completionRate),
-        detail: 'মোট ${bnNumber(summary.expected)} আমল-দিন',
+        label: t(context, 'analytics.completionRate'),
+        value: percentIn(context, summary.completionRate),
+        detail:
+            '${t(context, 'analytics.totalWord')} ${numberIn(context, summary.expected)} ${t(context, 'analytics.amolDays')}',
         accent: true,
       ),
       StatTile(
-        label: 'ধারাবাহিকতা',
-        value: bnPercent(summary.consistency),
+        label: t(context, 'analytics.consistency'),
+        value: percentIn(context, summary.consistency),
         detail:
-            '${bnNumber(summary.activeDays)}/${bnNumber(summary.totalDays)} দিন',
-      ),
-      StatTile(label: '৭ দিনের গড়', value: bnPercent(summary.rolling7)),
-      StatTile(label: '৩০ দিনের গড়', value: bnPercent(summary.rolling30)),
-      StatTile(label: 'ইতিবাচক আমল', value: bnPercent(summary.positiveRate)),
-      StatTile(
-        label: 'এড়িয়ে চলা',
-        value: bnPercent(summary.avoidedNegativeRate),
+            '${numberIn(context, summary.activeDays)}/${numberIn(context, summary.totalDays)} ${t(context, 'analytics.daysSuffix')}',
       ),
       StatTile(
-        label: 'বর্তমান ধারা',
-        value: bnNumber(
+        label: t(context, 'analytics.rolling7'),
+        value: percentIn(context, summary.rolling7),
+      ),
+      StatTile(
+        label: t(context, 'analytics.rolling30'),
+        value: percentIn(context, summary.rolling30),
+      ),
+      StatTile(
+        label: t(context, 'analytics.positiveAmol'),
+        value: percentIn(context, summary.positiveRate),
+      ),
+      StatTile(
+        label: t(context, 'analytics.avoidAmol'),
+        value: percentIn(context, summary.avoidedNegativeRate),
+      ),
+      StatTile(
+        label: t(context, 'analytics.currentStreak'),
+        value: numberIn(
+          context,
           summary.habitStats.fold<int>(
             0,
             (m, s) => s.currentStreak > m ? s.currentStreak : m,
@@ -219,8 +237,9 @@ class _SummaryGrid extends StatelessWidget {
         icon: Icons.local_fire_department_outlined,
       ),
       StatTile(
-        label: 'সেরা ধারা',
-        value: bnNumber(
+        label: t(context, 'analytics.bestStreak'),
+        value: numberIn(
+          context,
           summary.habitStats.fold<int>(
             0,
             (m, s) => s.bestStreak > m ? s.bestStreak : m,
@@ -254,8 +273,11 @@ class _TrendChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (summary.daily.isEmpty) {
-      return const Center(
-        child: Text('তথ্য নেই', style: TextStyle(color: PaperPalette.inkSoft)),
+      return Center(
+        child: Text(
+          t(context, 'common.noData'),
+          style: TextStyle(color: PaperPalette.inkSoft),
+        ),
       );
     }
     return LineChart(
@@ -274,8 +296,10 @@ class _TrendChart extends StatelessWidget {
               showTitles: true,
               reservedSize: 36,
               interval: 0.25,
-              getTitlesWidget: (value, _) =>
-                  Text(bnPercent(value), style: const TextStyle(fontSize: 10)),
+              getTitlesWidget: (value, _) => Text(
+                percentIn(context, value),
+                style: const TextStyle(fontSize: 10),
+              ),
             ),
           ),
           bottomTitles: AxisTitles(
@@ -288,7 +312,7 @@ class _TrendChart extends StatelessWidget {
                   return const SizedBox.shrink();
                 }
                 return Text(
-                  bnNumber(summary.daily[index].date.day),
+                  numberIn(context, summary.daily[index].date.day),
                   style: const TextStyle(fontSize: 10),
                 );
               },
@@ -345,8 +369,10 @@ class _ImprovementChart extends StatelessWidget {
               showTitles: true,
               reservedSize: 36,
               interval: 0.25,
-              getTitlesWidget: (value, _) =>
-                  Text(bnPercent(value), style: const TextStyle(fontSize: 10)),
+              getTitlesWidget: (value, _) => Text(
+                percentIn(context, value),
+                style: const TextStyle(fontSize: 10),
+              ),
             ),
           ),
           bottomTitles: AxisTitles(
@@ -355,7 +381,10 @@ class _ImprovementChart extends StatelessWidget {
               getTitlesWidget: (value, _) => Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  <String>['শুরু', 'বর্তমান'][value.toInt()],
+                  <String>[
+                    t(context, 'analytics.start'),
+                    t(context, 'analytics.current'),
+                  ][value.toInt()],
                   style: const TextStyle(fontSize: 11),
                 ),
               ),
@@ -406,8 +435,8 @@ class _CategoryBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (summary.categoryStats.isEmpty) {
-      return const Text(
-        'তথ্য নেই',
+      return Text(
+        t(context, 'common.noData'),
         style: TextStyle(color: PaperPalette.inkSoft),
       );
     }
@@ -428,7 +457,7 @@ class _CategoryBars extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        bnPercent(stat.rate),
+                        percentIn(context, stat.rate),
                         style: const TextStyle(color: PaperPalette.inkSoft),
                       ),
                     ],
@@ -464,8 +493,8 @@ class _Performance extends StatelessWidget {
     final rated = summary.habitStats.where((s) => s.expected > 0).toList()
       ..sort((a, b) => b.rate.compareTo(a.rate));
     if (rated.isEmpty) {
-      return const Text(
-        'তথ্য নেই',
+      return Text(
+        t(context, 'common.noData'),
         style: TextStyle(color: PaperPalette.textSecondary),
       );
     }
@@ -503,7 +532,7 @@ class _Performance extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                '${bnPercent(stat.rate)} • ধারা ${bnNumber(stat.currentStreak)} • সেরা ${bnNumber(stat.bestStreak)}',
+                '${percentIn(context, stat.rate)} • ${t(context, 'analytics.streak')} ${numberIn(context, stat.currentStreak)} • ${t(context, 'analytics.best')} ${numberIn(context, stat.bestStreak)}',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: PaperPalette.textSecondary,
                 ),
@@ -519,14 +548,14 @@ class _Performance extends StatelessWidget {
       children: <Widget>[
         card(
           best,
-          'সবচেয়ে ধারাবাহিক',
+          t(context, 'analytics.mostConsistent'),
           Icons.trending_up,
           PaperPalette.lightSage,
         ),
         const SizedBox(width: 10),
         card(
           worst,
-          'সবচেয়ে দুর্বল',
+          t(context, 'analytics.leastConsistent'),
           Icons.trending_down,
           PaperPalette.warmBeige,
         ),
@@ -552,10 +581,10 @@ class _MemberBars extends StatelessWidget {
               ),
               title: Text(stat.member.displayName),
               subtitle: Text(
-                '${bnNumber(stat.successes)}/${bnNumber(stat.expected)} সম্পন্ন',
+                '${numberIn(context, stat.successes)}/${numberIn(context, stat.expected)} ${t(context, 'home.completedOf')}',
               ),
               trailing: Text(
-                bnPercent(stat.rate),
+                percentIn(context, stat.rate),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -582,14 +611,14 @@ class _HabitList extends StatelessWidget {
               leading: Icon(iconForCategory(stat.habit.category)),
               title: Text(stat.habit.titleFor(AppLanguage.of(context))),
               subtitle: Text(
-                '${stat.habit.isNegative ? 'এড়িয়ে চলা' : 'করা'} • ধারা ${bnNumber(stat.currentStreak)} • সেরা ${bnNumber(stat.bestStreak)}',
+                '${stat.habit.isNegative ? t(context, 'analytics.avoidAmol') : t(context, 'analytics.doAmol')} • ${t(context, 'analytics.streak')} ${numberIn(context, stat.currentStreak)} • ${t(context, 'analytics.best')} ${numberIn(context, stat.bestStreak)}',
                 style: const TextStyle(
                   color: PaperPalette.inkSoft,
                   fontSize: 12,
                 ),
               ),
               trailing: Text(
-                bnPercent(stat.rate),
+                percentIn(context, stat.rate),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),

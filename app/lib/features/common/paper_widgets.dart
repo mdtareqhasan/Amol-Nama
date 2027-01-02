@@ -319,6 +319,7 @@ class AppHeader extends StatelessWidget {
     this.avatarLabel,
     this.onBell,
     this.bellBadge = false,
+    this.trailingAction,
   });
 
   final String greeting;
@@ -326,6 +327,9 @@ class AppHeader extends StatelessWidget {
   final String? avatarLabel;
   final VoidCallback? onBell;
   final bool bellBadge;
+
+  /// Optional replacement for the bell (e.g. the language switch on Home).
+  final Widget? trailingAction;
 
   @override
   Widget build(BuildContext context) {
@@ -368,7 +372,9 @@ class AppHeader extends StatelessWidget {
             ],
           ),
         ),
-        if (onBell != null)
+        if (trailingAction != null)
+          trailingAction!
+        else if (onBell != null)
           Container(
             decoration: BoxDecoration(
               color: PaperPalette.cardWhite,
@@ -518,7 +524,10 @@ class ErrorBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(child: Text(message)),
           if (onRetry != null)
-            TextButton(onPressed: onRetry, child: const Text('আবার চেষ্টা')),
+            TextButton(
+              onPressed: onRetry,
+              child: Text(L10n.t('common.retry', AppLanguage.of(context))),
+            ),
         ],
       ),
     );

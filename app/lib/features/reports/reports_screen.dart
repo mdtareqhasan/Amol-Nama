@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:printing/printing.dart';
 
 import '../../app/providers.dart';
-import '../../core/strings.dart';
+import '../../core/localization.dart';
 import '../../core/theme/paper_theme.dart';
 import '../../domain/analytics/analytics_engine.dart';
 import '../../domain/models.dart';
@@ -95,7 +95,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              k.bn,
+                              reportKindLabel(k, AppLanguage.of(context)),
                               style: TextStyle(
                                 color: selected
                                     ? Colors.white
@@ -114,7 +114,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            '${bnDate(range.start)} — ${bnDate(range.end)}',
+            '${dateIn(context, range.start)} — ${dateIn(context, range.end)}',
             style: Theme.of(context).textTheme.labelLarge,
           ),
           if (members.length > 1)
@@ -122,11 +122,13 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
               padding: const EdgeInsets.only(top: 10),
               child: DropdownButtonFormField<String?>(
                 initialValue: memberId,
-                decoration: const InputDecoration(labelText: 'সদস্য'),
+                decoration: InputDecoration(
+                  labelText: t(context, 'analytics.member'),
+                ),
                 items: <DropdownMenuItem<String?>>[
-                  const DropdownMenuItem<String?>(
+                  DropdownMenuItem<String?>(
                     value: null,
-                    child: Text('সবাই'),
+                    child: Text(t(context, 'common.everyone')),
                   ),
                   ...members
                       .where((m) => m.isActive)
@@ -169,13 +171,13 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            '${kind.bn} প্রতিবেদন',
+                            '${reportKindLabel(kind, AppLanguage.of(context))} ${t(context, 'reports.title')}',
                             style: Theme.of(context).textTheme.titleLarge
                                 ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${bnDate(range.start)} — ${bnDate(range.end)}',
+                            '${dateIn(context, range.start)} — ${dateIn(context, range.end)}',
                             style: const TextStyle(
                               color: PaperPalette.textSecondary,
                             ),
@@ -184,18 +186,18 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           Container(height: 1, color: PaperPalette.softGold),
                           const SizedBox(height: 12),
                           Text(
-                            'সম্পন্ন ${bnPercent(summary.completionRate)} • ধারাবাহিকতা ${bnPercent(summary.consistency)} • উন্নতি ${summary.improvement >= 0 ? '+' : '-'}${bnPercent(summary.improvement.abs())}',
+                            '${t(context, 'reports.completion')} ${percentIn(context, summary.completionRate)} • ${t(context, 'analytics.consistency')} ${percentIn(context, summary.consistency)} • ${t(context, 'reports.improvement')} ${summary.improvement >= 0 ? '+' : '-'}${percentIn(context, summary.improvement.abs())}',
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            '${bnNumber(summary.successes)}/${bnNumber(summary.expected)} আমল-দিন • ${bnNumber(summary.activeDays)}/${bnNumber(summary.totalDays)} সক্রিয় দিন',
+                            '${numberIn(context, summary.successes)}/${numberIn(context, summary.expected)} ${t(context, 'analytics.amolDays')} • ${numberIn(context, summary.activeDays)}/${numberIn(context, summary.totalDays)} ${t(context, 'reports.activeDays')}',
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: PaperPalette.textSecondary),
                           ),
                           const SizedBox(height: 16),
                           PrimaryButton(
                             icon: Icons.picture_as_pdf_outlined,
-                            label: 'চার্টসহ PDF',
+                            label: t(context, 'reports.withChart'),
                             onPressed: _busy
                                 ? null
                                 : () => _download(
@@ -210,7 +212,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           const SizedBox(height: 10),
                           SecondaryButton(
                             icon: Icons.grid_on_outlined,
-                            label: 'ফাঁকা চার্ট PDF',
+                            label: t(context, 'reports.blankChart'),
                             onPressed: _busy
                                 ? null
                                 : () => _download(
@@ -266,9 +268,11 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       final name = builder.fileName(blank: blank, date: date);
       await Printing.layoutPdf(onLayout: (_) async => bytes, name: name);
       await Printing.sharePdf(bytes: bytes, filename: name);
-      setState(() => _message = '$name প্রস্তুত হয়েছে।');
+      setState(
+        () => _message = '$name ${t(context, 'reports.pdfReadySuffix')}',
+      );
     } catch (e) {
-      setState(() => _message = 'PDF তৈরি করা যায়নি: $e');
+      setState(() => _message = '${t(context, 'reports.pdfError')}: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
