@@ -554,10 +554,15 @@ class AmolRepository {
   }
 
   /// Validates a plaintext invite token and records a pending join request.
+  /// [memberId] should be the caller's own local member id so the pending
+  /// row, the admin's approval and habit ownership all share one identity
+  /// (previously a fresh random id was minted, so approvals never matched
+  /// the member's own profile and duplicate rows appeared after sync).
   Future<Member> requestJoin({
     required String token,
     required String email,
     required String displayName,
+    String? memberId,
   }) async {
     final hash = hashInviteToken(token);
     final row = await (db.select(
@@ -577,13 +582,30 @@ class AmolRepository {
       throw StateError('আমন্ত্রণ লিংকটির মেয়াদ শেষ বা বাতিল।');
     }
 
+    final normalizedEmail = email.trim().toLowerCase();
+    Member? existing;
+    if (memberId != null) {
+      final byId = await (db.select(
+        db.memberRows,
+      )..where((t) => t.memberId.equals(memberId))).getSingleOrNull();
+      existing = byId == null ? null : _toMember(byId);
+    }
+    existing ??=
+        await (db.select(db.memberRows)
+              ..where((t) => t.email.equals(normalizedEmail)))
+            .getSingleOrNull()
+            .then((row) => row == null ? null : _toMember(row));
+    // NOTE: the local member row defaults to 'active' (it is the device
+    // owner profile), so existence/active locally does NOT mean approved in
+    // the group sheet. The caller guards re-joins using the sheet context;
+    // here a join always records a pending request for the shared id.
     final member = Member(
-      memberId: _uuid.v4(),
-      email: email.trim().toLowerCase(),
+      memberId: existing?.memberId ?? memberId ?? _uuid.v4(),
+      email: normalizedEmail,
       displayName: displayName.trim().isEmpty ? email : displayName.trim(),
       role: 'member',
       status: 'pending',
-      joinedAt: DateTime.now(),
+      joinedAt: existing?.joinedAt ?? DateTime.now(),
     );
     await upsertMember(member);
     await db

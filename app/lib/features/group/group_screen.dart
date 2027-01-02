@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
@@ -143,7 +144,7 @@ class GroupScreen extends ConsumerWidget {
                   title: 'দল তৈরি করুন',
                   child: _CreateGroupPanel(),
                 ),
-              if (me?.isAdmin ?? false) ...<Widget>[
+              if ((me?.isAdmin ?? false) && spreadsheetId != null) ...<Widget>[
                 PaperSection(title: 'আমন্ত্রণ', child: const _InvitePanel()),
                 if (pending.isNotEmpty)
                   PaperSection(
@@ -397,7 +398,7 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          'লিংকটি শুধু যোগ দেওয়ার অনুরোধ জানায়। অনুমোদনের পর সদস্যের Gmail-এ Sheet-এর অনুমতি দেওয়া হয়।',
+          'লিংকটি সদস্যের অ্যাপে পাঠান। প্রথমে সদস্যের Gmail-এ এই Sheet-এর access দিন (Drive থেকে Share), তারপর সদস্য লিংক পেস্ট করে যোগের অনুরোধ পাঠাবে — আপনি এখান থেকে অনুমোদন করলেই writer access দেওয়া হবে।',
           style: Theme.of(
             context,
           ).textTheme.bodySmall?.copyWith(color: PaperPalette.inkSoft),
@@ -411,9 +412,30 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
         if (_link != null)
           Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: SelectableText(
-              _link!,
-              style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(
+                  child: SelectableText(
+                    _link!,
+                    style: const TextStyle(
+                      fontFamily: 'monospace',
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'লিংক কপি করুন',
+                  icon: const Icon(Icons.copy),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: _link!));
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('আমন্ত্রণ লিংক কপি হয়েছে')),
+                    );
+                  },
+                ),
+              ],
             ),
           ),
         const SizedBox(height: 8),
@@ -726,21 +748,34 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
     try {
       var targetSheet = sheetId;
       if (sheetId != null) {
-        await repo.setSetting(AmolRepository.spreadsheetIdKey, sheetId);
-        await repo.setSetting(AmolRepository.modeKey, 'group');
-        ref.invalidate(spreadsheetIdProvider);
+        final previousSheet = await repo.getSetting(
+          AmolRepository.spreadsheetIdKey,
+        );
         // Pull invites/members first (no push yet: we may not have write
         // access until the admin approves + grants Drive permission).
+        // Only point this phone at the group sheet after the pull succeeds,
+        // so a failed join never hijacks the personal sync target.
         final pullOutcome = await ref
             .read(syncServiceProvider)
             .sync(spreadsheetId: sheetId, push: false);
-        _invalidateGroupData();
         if (!pullOutcome.ok) {
           setState(
             () => _message =
                 'শীটটি পড়া যায়নি (${pullOutcome.error})। প্রশাসককে বলুন আপনার '
                 'এই Gmail-এ Sheet-এর access দিতে: ${me.email} — তারপর আবার চেষ্টা করুন।',
           );
+          return;
+        }
+        await repo.setSetting(AmolRepository.spreadsheetIdKey, sheetId);
+        await repo.setSetting(AmolRepository.modeKey, 'group');
+        ref.invalidate(spreadsheetIdProvider);
+        _invalidateGroupData();
+        // Re-join guard: already approved in THIS sheet (the row now came
+        // from the sheet pull above, and this phone already pointed here).
+        final membersNow = await repo.members();
+        if (previousSheet == sheetId &&
+            membersNow.any((m) => m.memberId == me.memberId && m.isActive)) {
+          setState(() => _message = 'আপনি ইতিমধ্যে এই দলের সদস্য।');
           return;
         }
       } else {
@@ -750,6 +785,7 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
         token: token,
         email: me.email,
         displayName: me.displayName,
+        memberId: me.memberId,
       );
       ref.invalidate(membersProvider);
       ref.invalidate(invitesProvider);
@@ -766,7 +802,7 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
         _invalidateGroupData();
         message = outcome.ok
             ? 'যোগ দেওয়ার অনুরোধ পাঠানো হয়েছে এবং আপনার সব ডেটা শীটে sync হয়েছে। প্রশাসকের অনুমোদনের অপেক্ষায় থাকুন।'
-            : 'অনুরোধ তৈরি হয়েছে। প্রশাসকের অনুমোদন + access দেওয়ার পর আবার Sync করলে সব ডেটা শীটে যাবে।';
+            : 'অনুরোধ তৈরি হয়েছে। প্রশাসককে আপনার Gmail জানান (${me.email}) — তিনি access + অনুমোদন দিলে Settings থেকে আবার Sync করলেই সব ডেটা শীটে যাবে এবং তিনি অনুরোধটি দেখতে পাবেন।';
       } else {
         message = 'অনুরোধ তৈরি হয়েছে। প্রশাসকের অনুমোদনের অপেক্ষায় থাকুন।';
       }

@@ -3,4 +3,8 @@
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+android/key.properties
+app/android/key.properties
+*.jks
+*.keystore
 .DS_Store
