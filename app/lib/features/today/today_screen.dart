@@ -25,6 +25,12 @@ void _invalidateAfterLog(WidgetRef ref, DateTime date) {
   ref.invalidate(homeRecentProvider);
 }
 
+/// Debounced background sync after logging (see [autoSyncSchedulerProvider]
+/// in providers.dart). No-op in personal (local-only) mode.
+void _scheduleAutoSync(WidgetRef ref) {
+  ref.read(autoSyncSchedulerProvider.notifier).schedule();
+}
+
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -552,6 +558,7 @@ class _HabitRow extends ConsumerWidget {
                   );
                 }
                 _invalidateAfterLog(ref, day.date);
+                _scheduleAutoSync(ref);
               },
             ),
             onLongPress: () => _openDetail(context, ref, status),
@@ -629,6 +636,7 @@ class _HabitRow extends ConsumerWidget {
           : noteController.text.trim(),
     );
     _invalidateAfterLog(ref, day.date);
+    _scheduleAutoSync(ref);
   }
 }
 

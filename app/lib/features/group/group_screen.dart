@@ -9,6 +9,9 @@ import '../../data/repository/amol_repository.dart';
 import '../../domain/analytics/analytics_engine.dart';
 import '../../domain/models.dart';
 import '../common/paper_widgets.dart';
+import '../history/history_screen.dart';
+import '../home/home_screen.dart';
+import '../settings/settings_screen.dart';
 
 /// Group overview: aggregate progress for everyone, the member's own profile,
 /// admin controls for invites, approvals, roles and removal.
@@ -25,6 +28,8 @@ class GroupScreen extends ConsumerWidget {
       analyticsProvider((start: range.start, end: range.end, memberId: null)),
     );
     final groupName = ref.watch(groupNameProvider).value ?? 'আমার দল';
+    final session = ref.watch(sessionProvider);
+    final spreadsheetId = ref.watch(spreadsheetIdProvider).value;
 
     return Scaffold(
       appBar: AppBar(
@@ -125,6 +130,19 @@ class GroupScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              // Google gate: personal use needs no login, but groups do
+              // (the group Sheet lives in the admin's Drive). Once signed
+              // in without a workbook yet, offer one-tap group creation.
+              if (session == null)
+                const PaperSection(
+                  title: 'Google সংযোগ',
+                  child: _GoogleGatePanel(),
+                )
+              else if (spreadsheetId == null)
+                const PaperSection(
+                  title: 'দল তৈরি করুন',
+                  child: _CreateGroupPanel(),
+                ),
               if (me?.isAdmin ?? false) ...<Widget>[
                 PaperSection(title: 'আমন্ত্রণ', child: const _InvitePanel()),
                 if (pending.isNotEmpty)
@@ -171,7 +189,7 @@ class GroupScreen extends ConsumerWidget {
                   ),
                 ),
               const SizedBox(height: 8),
-              const _JoinRequestPanel(),
+              if (session != null) const _JoinRequestPanel(),
             ],
           );
         },
@@ -218,6 +236,148 @@ final groupNameProvider = FutureProvider<String>((ref) async {
   final repo = ref.watch(repositoryProvider);
   return await repo.getSetting(AmolRepository.groupNameKey) ?? 'আমার দল';
 });
+
+/// Shown on the Group tab when no Google session exists: personal use stays
+/// login-free, but a group Sheet needs a signed-in admin/member identity.
+class _GoogleGatePanel extends ConsumerStatefulWidget {
+  const _GoogleGatePanel();
+
+  @override
+  ConsumerState<_GoogleGatePanel> createState() => _GoogleGatePanelState();
+}
+
+class _GoogleGatePanelState extends ConsumerState<_GoogleGatePanel> {
+  bool _busy = false;
+  String? _error;
+
+  @override
+  Widget build(BuildContext context) {
+    return PremiumCard(
+      color: PaperPalette.cream,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const Text(
+            'দল ব্যবহার করতে Gmail দিয়ে সংযোগ করুন। ব্যক্তিগত আমল ট্র্যাকিংয়ের জন্য কোনো লগইন লাগবে না — সেটা এই ফোনেই থাকে।',
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: _busy ? null : _connect,
+            icon: const Icon(Icons.login),
+            label: Text(_busy ? 'সংযোগ হচ্ছে...' : 'Gmail দিয়ে সংযোগ করুন'),
+          ),
+          if (_error != null) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(_error!, style: const TextStyle(color: PaperPalette.danger)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Future<void> _connect() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await signInWithGoogle(ref);
+    } catch (e) {
+      if (mounted) setState(() => _error = '$e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+}
+
+/// Creates the group workbook in the signed-in admin's Drive and pushes
+/// everything already stored on this phone to it (personal -> group).
+class _CreateGroupPanel extends ConsumerStatefulWidget {
+  const _CreateGroupPanel();
+
+  @override
+  ConsumerState<_CreateGroupPanel> createState() => _CreateGroupPanelState();
+}
+
+class _CreateGroupPanelState extends ConsumerState<_CreateGroupPanel> {
+  final TextEditingController _name = TextEditingController(text: 'আমার দল');
+  bool _busy = false;
+  String? _message;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PremiumCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const Text(
+            'নতুন Google Sheet তৈরি হবে আপনার Drive-এ। এই ফোনে আগের সব আমল, লগ ও নোট শীটে sync হয়ে যাবে।',
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _name,
+            decoration: const InputDecoration(labelText: 'দলের নাম'),
+          ),
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            onPressed: _busy ? null : _create,
+            icon: const Icon(Icons.cloud_upload_outlined),
+            label: Text(_busy ? 'তৈরি হচ্ছে...' : 'দল তৈরি করুন'),
+          ),
+          if (_message != null) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(
+              _message!,
+              style: const TextStyle(color: PaperPalette.textSecondary),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Future<void> _create() async {
+    final repo = ref.read(repositoryProvider);
+    final me = await repo.currentMember();
+    final session = ref.read(sessionProvider);
+    if (me == null || session == null) return;
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    try {
+      final name = _name.text.trim().isEmpty ? 'আমার দল' : _name.text.trim();
+      await repo.setSetting(AmolRepository.groupNameKey, name);
+      ref.invalidate(groupNameProvider);
+      final provisioned = await ref
+          .read(syncServiceProvider)
+          .provision(title: name, mode: 'group', ownerEmail: session.email);
+      ref.invalidate(spreadsheetIdProvider);
+      final outcome = await ref
+          .read(syncServiceProvider)
+          .sync(spreadsheetId: provisioned.spreadsheetId);
+      ref.invalidate(pendingSyncCountProvider);
+      ref.invalidate(membersProvider);
+      ref.invalidate(invitesProvider);
+      if (!mounted) return;
+      setState(
+        () => _message = outcome.ok
+            ? 'দল তৈরি হয়েছে — সব ডেটা শীটে sync হয়েছে।'
+            : 'দল তৈরি হয়েছে, কিন্তু sync ব্যর্থ হয়েছে: ${outcome.error}',
+      );
+    } catch (e) {
+      if (mounted) setState(() => _message = '$e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+}
 
 class _InvitePanel extends ConsumerStatefulWidget {
   const _InvitePanel();
@@ -295,11 +455,18 @@ class _InvitePanelState extends ConsumerState<_InvitePanel> {
     if (me == null) return;
     setState(() => _busy = true);
     final issued = await repo.issueInvite(createdBy: me.memberId);
+    final sheetId = await repo.getSetting(AmolRepository.spreadsheetIdKey);
     final groupId = await repo.getSetting(AmolRepository.groupIdKey) ?? 'local';
     setState(() {
       _busy = false;
-      _link = 'https://amolnama.app/join?group=$groupId&invite=${issued.token}';
+      // The sheet id rides along in the link so a new member's app can pull
+      // the workbook (and validate this token) after the admin grants access.
+      _link = sheetId != null && sheetId.isNotEmpty
+          ? 'https://amolnama.app/join?sheet=$sheetId&invite=${issued.token}'
+          : 'https://amolnama.app/join?group=$groupId&invite=${issued.token}';
     });
+    ref.invalidate(invitesProvider);
+    attemptAutoSync(ref);
     ref.invalidate(invitesProvider);
   }
 }
@@ -482,13 +649,13 @@ class _JoinRequestPanel extends ConsumerStatefulWidget {
 }
 
 class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
-  final TextEditingController _token = TextEditingController();
+  final TextEditingController _link = TextEditingController();
   String? _message;
   bool _busy = false;
 
   @override
   void dispose() {
-    _token.dispose();
+    _link.dispose();
     super.dispose();
   }
 
@@ -499,21 +666,26 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          const Text(
+            'প্রশাসকের পাঠানো আমন্ত্রণ লিংকটি এখানে পেস্ট করুন। যোগ হলে আপনার ফোনের সব আমল ও লগ দলের Sheet-এ sync হবে।',
+            style: TextStyle(color: PaperPalette.textSecondary, fontSize: 13),
+          ),
+          const SizedBox(height: 8),
           TextField(
-            controller: _token,
-            decoration: const InputDecoration(labelText: 'আমন্ত্রণ কোড'),
+            controller: _link,
+            decoration: const InputDecoration(labelText: 'আমন্ত্রণ লিংক / কোড'),
           ),
           const SizedBox(height: 8),
           FilledButton.tonal(
             onPressed: _busy ? null : _join,
-            child: Text(_busy ? 'পাঠানো হচ্ছে...' : 'যোগ দেওয়ার অনুরোধ'),
+            child: Text(_busy ? 'যোগ দেওয়া হচ্ছে...' : 'যোগ দেওয়ার অনুরোধ'),
           ),
           if (_message != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 _message!,
-                style: const TextStyle(color: PaperPalette.inkSoft),
+                style: const TextStyle(color: PaperPalette.textSecondary),
               ),
             ),
         ],
@@ -521,27 +693,88 @@ class _JoinRequestPanelState extends ConsumerState<_JoinRequestPanel> {
     );
   }
 
+  void _invalidateGroupData() {
+    ref.invalidate(membersProvider);
+    ref.invalidate(invitesProvider);
+    ref.invalidate(spreadsheetIdProvider);
+    ref.invalidate(pendingSyncCountProvider);
+    ref.invalidate(dayViewProvider(ref.read(selectedDateProvider)));
+    ref.invalidate(historyEventsProvider);
+    ref.invalidate(analyticsProvider);
+    ref.invalidate(homeRecentProvider);
+  }
+
   Future<void> _join() async {
     final repo = ref.read(repositoryProvider);
     final me = await repo.currentMember();
     if (me == null) return;
+    final raw = _link.text.trim();
+    final sheetId = RegExp(r'sheet=([A-Za-z0-9_-]+)').firstMatch(raw)?.group(1);
+    final token =
+        RegExp(r'invite=([A-Za-z0-9]+)').firstMatch(raw)?.group(1) ??
+        (raw.isNotEmpty && !raw.contains(' ') && !raw.contains('=')
+            ? raw
+            : null);
+    if (token == null || token.isEmpty) {
+      setState(() => _message = 'সঠিক আমন্ত্রণ লিংক বা কোড দিন।');
+      return;
+    }
     setState(() {
       _busy = true;
       _message = null;
     });
     try {
+      var targetSheet = sheetId;
+      if (sheetId != null) {
+        await repo.setSetting(AmolRepository.spreadsheetIdKey, sheetId);
+        await repo.setSetting(AmolRepository.modeKey, 'group');
+        ref.invalidate(spreadsheetIdProvider);
+        // Pull invites/members first (no push yet: we may not have write
+        // access until the admin approves + grants Drive permission).
+        final pullOutcome = await ref
+            .read(syncServiceProvider)
+            .sync(spreadsheetId: sheetId, push: false);
+        _invalidateGroupData();
+        if (!pullOutcome.ok) {
+          setState(
+            () => _message =
+                'শীটটি পড়া যায়নি (${pullOutcome.error})। প্রশাসককে বলুন আপনার '
+                'এই Gmail-এ Sheet-এর access দিতে: ${me.email} — তারপর আবার চেষ্টা করুন।',
+          );
+          return;
+        }
+      } else {
+        targetSheet = await repo.getSetting(AmolRepository.spreadsheetIdKey);
+      }
       await repo.requestJoin(
-        token: _token.text.trim(),
+        token: token,
         email: me.email,
         displayName: me.displayName,
       );
-      setState(
-        () => _message =
-            'অনুরোধ পাঠানো হয়েছে। প্রশাসক অনুমোদন করলে যোগ দিতে পারবেন।',
-      );
       ref.invalidate(membersProvider);
+      ref.invalidate(invitesProvider);
+      // Move everything already on this phone into the group sheet. Until
+      // the admin grants write access this stays queued and retries later.
+      final includeNotes =
+          (await repo.getSetting(AmolRepository.privateNotesKey)) != 'true';
+      await repo.enqueueAllLocalData(includeNotes: includeNotes);
+      String message;
+      if (targetSheet != null && targetSheet.isNotEmpty) {
+        final outcome = await ref
+            .read(syncServiceProvider)
+            .sync(spreadsheetId: targetSheet);
+        _invalidateGroupData();
+        message = outcome.ok
+            ? 'যোগ দেওয়ার অনুরোধ পাঠানো হয়েছে এবং আপনার সব ডেটা শীটে sync হয়েছে। প্রশাসকের অনুমোদনের অপেক্ষায় থাকুন।'
+            : 'অনুরোধ তৈরি হয়েছে। প্রশাসকের অনুমোদন + access দেওয়ার পর আবার Sync করলে সব ডেটা শীটে যাবে।';
+      } else {
+        message = 'অনুরোধ তৈরি হয়েছে। প্রশাসকের অনুমোদনের অপেক্ষায় থাকুন।';
+      }
+      if (mounted) setState(() => _message = message);
     } catch (e) {
-      setState(() => _message = e.toString().replaceFirst('Bad state: ', ''));
+      if (mounted) {
+        setState(() => _message = e.toString().replaceFirst('Bad state: ', ''));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

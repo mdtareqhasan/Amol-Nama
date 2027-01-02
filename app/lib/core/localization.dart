@@ -189,7 +189,7 @@ abstract final class L10n {
     'settings.languageHint': 'App language for every screen.',
     'settings.google': 'Google connection',
     'settings.googleHint':
-        'Your data lives in your own Google Sheet and Drive. The app has no central database of its own.',
+        'Personal use needs no login — your data stays on this phone. Connect Google only for groups or backup: your data then lives in your own Google Sheet and Drive.',
     'settings.connected': 'Connected',
     'settings.connectGoogle': 'Connect with Google',
     'settings.disconnect': 'Disconnect',
@@ -356,7 +356,7 @@ abstract final class L10n {
     'settings.languageHint': 'অ্যাপের সব স্ক্রিনের ভাষা।',
     'settings.google': 'Google সংযোগ',
     'settings.googleHint':
-        'আপনার ডেটা আপনার নিজের Google Sheet ও Drive-এ থাকে। অ্যাপের নিজস্ব কোনো কেন্দ্রীয় ডেটাবেস নেই।',
+        'ব্যক্তিগত ব্যবহারে কোনো লগইন লাগবে না — ডেটা এই ফোনেই থাকবে। Google সংযোগ করুন শুধু দল বা ব্যাকআপের জন্য: তখন ডেটা আপনার নিজের Google Sheet ও Drive-এ থাকবে।',
     'settings.connected': 'সংযুক্ত',
     'settings.connectGoogle': 'Google দিয়ে সংযোগ',
     'settings.disconnect': 'সংযোগ বিচ্ছিন্ন',

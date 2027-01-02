@@ -28,13 +28,30 @@ class AmolNamaApp extends ConsumerStatefulWidget {
   ConsumerState<AmolNamaApp> createState() => _AmolNamaAppState();
 }
 
-class _AmolNamaAppState extends ConsumerState<AmolNamaApp> {
+class _AmolNamaAppState extends ConsumerState<AmolNamaApp>
+    with WidgetsBindingObserver {
   bool _bootstrapped = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _bootstrap());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Returning to the app retries any queued sync (e.g. after the group
+    // admin grants access, or connectivity comes back).
+    if (state == AppLifecycleState.resumed) {
+      attemptAutoSync(ref);
+    }
   }
 
   /// Restore the saved language and any previously signed-in Google session,
@@ -69,6 +86,9 @@ class _AmolNamaAppState extends ConsumerState<AmolNamaApp> {
     } catch (_) {
       // Seeding is best-effort; the checklist still offers a manual add.
     }
+    // Auto-sync in the background when a Google session + workbook exist.
+    // Personal (local-only) users are unaffected: this is a no-op for them.
+    attemptAutoSync(ref);
   }
 
   @override

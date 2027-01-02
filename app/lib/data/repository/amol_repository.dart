@@ -670,6 +670,61 @@ class AmolRepository {
             ..limit(limit))
           .get();
 
+  /// Queues the full local snapshot for upload to a workbook: used when a
+  /// workbook is first provisioned and when a personal user joins a group, so
+  /// everything already on the phone reaches the sheet. Push is idempotent
+  /// (habits by id/version, logs by event id), so re-queueing rows that are
+  /// already on the sheet is harmless. Private notes are skipped by the
+  /// caller via [includeNotes] (the local schema has no per-note flag).
+  Future<void> enqueueAllLocalData({bool includeNotes = true}) async {
+    for (final habit in await habits()) {
+      await _writeHabit(habit);
+    }
+    for (final member in await members()) {
+      await upsertMember(member);
+    }
+    final logs = await db.select(db.habitLogRows).get();
+    for (final e in logs) {
+      await _enqueue('habitLog', e.eventId, 'append', {
+        'eventId': e.eventId,
+        'habitId': e.habitId,
+        'memberId': e.memberId,
+        'date': e.date,
+        'status': e.status,
+        'value': e.value,
+        'note': e.note,
+        'clientTime': e.clientTime.toIso8601String(),
+      });
+    }
+    if (includeNotes) {
+      final notes = await db.select(db.dailyNoteRows).get();
+      for (final n in notes) {
+        await _enqueue('dailyNote', n.noteId, 'upsert', {
+          'noteId': n.noteId,
+          'memberId': n.memberId,
+          'date': n.date,
+          'mood': n.mood,
+          'note': n.note,
+          'version': n.version,
+        });
+      }
+    }
+    for (final invite in await invites()) {
+      await _enqueue('invite', invite.inviteId, 'upsert', invite);
+    }
+    final audit = await db.select(db.auditRows).get();
+    for (final a in audit) {
+      await _enqueue('audit', a.auditId, 'append', {
+        'auditId': a.auditId,
+        'actorMemberId': a.actorMemberId,
+        'action': a.action,
+        'entityId': a.entityId,
+        'timestamp': a.timestamp.toIso8601String(),
+        'details': a.details,
+      });
+    }
+  }
+
   // ------------------------------------------------------------ sync queue
 
   Future<void> _enqueue(

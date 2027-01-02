@@ -59,12 +59,20 @@ class SyncService {
     );
     await repository.setSetting(AmolRepository.folderIdKey, ref.folderId);
     await repository.setSetting(AmolRepository.modeKey, mode);
+    // First sync to a brand-new sheet must carry everything already stored
+    // locally (personal -> group migration, or first-ever backup).
+    final includeNotes =
+        (await repository.getSetting(AmolRepository.privateNotesKey)) != 'true';
+    await repository.enqueueAllLocalData(includeNotes: includeNotes);
     return ref;
   }
 
+  /// [push] can be disabled for the group-join validation pull, where the
+  /// member does not have write access to the sheet yet.
   Future<SyncOutcome> sync({
     required String spreadsheetId,
     bool pull = true,
+    bool push = true,
   }) async {
     state = SyncState.syncing;
     lastError = null;
@@ -72,11 +80,30 @@ class SyncService {
     var pulled = 0;
     var conflicts = 0;
     try {
-      final pending = await repository.pendingOperations();
+      final allPending = push
+          ? await repository.pendingOperations()
+          : const <SyncQueueRow>[];
+      // Dedupe by entity (e.g. provision's full-snapshot enqueue on top of
+      // already-queued ops): keep only the newest op per entity, otherwise a
+      // single sync would append duplicate rows for the same habit. Dropped
+      // duplicates are cleared after a successful push.
+      final byEntity = <String, SyncQueueRow>{};
+      final droppedIds = <int>[];
+      for (final op in allPending) {
+        final key = '${op.entityType}|${op.entityId}';
+        final previous = byEntity[key];
+        if (previous != null) droppedIds.add(previous.id);
+        byEntity[key] = op;
+      }
+      final pending = byEntity.values.toList()
+        ..sort((a, b) => a.id.compareTo(b.id));
       if (pending.isNotEmpty) {
         final result = await _push(spreadsheetId, pending);
         pushed = result.pushed;
         conflicts += result.conflicts;
+        if (droppedIds.isNotEmpty) {
+          await repository.markSynced(droppedIds);
+        }
       }
       if (pull) {
         pulled = await _pull(spreadsheetId);

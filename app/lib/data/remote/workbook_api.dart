@@ -10,18 +10,41 @@ import 'sheet_schema.dart';
 /// Minimal contract the sync layer depends on. Production uses
 /// [GoogleWorkbookApi]; tests and offline demo use [FakeWorkbookApi].
 abstract class WorkbookApi {
-  Future<WorkbookRef> createWorkbook({required String title, required String folderName, required String mode, required String ownerEmail});
+  Future<WorkbookRef> createWorkbook({
+    required String title,
+    required String folderName,
+    required String mode,
+    required String ownerEmail,
+  });
   Future<WorkbookRef> openWorkbook(String spreadsheetId);
   Future<List<List<Object?>>> readTab(String spreadsheetId, String tab);
-  Future<void> appendRows(String spreadsheetId, String tab, List<List<Object?>> rows);
-  Future<void> updateRows(String spreadsheetId, String tab, int startRow, List<List<Object?>> rows);
-  Future<void> grantAccess(String spreadsheetId, String email, {bool writer = true});
+  Future<void> appendRows(
+    String spreadsheetId,
+    String tab,
+    List<List<Object?>> rows,
+  );
+  Future<void> updateRows(
+    String spreadsheetId,
+    String tab,
+    int startRow,
+    List<List<Object?>> rows,
+  );
+  Future<void> grantAccess(
+    String spreadsheetId,
+    String email, {
+    bool writer = true,
+  });
   Future<void> revokeAccess(String spreadsheetId, String email);
   Future<String?> findSpreadsheet(String title);
 }
 
 class WorkbookRef {
-  const WorkbookRef({required this.spreadsheetId, required this.folderId, required this.title, required this.url});
+  const WorkbookRef({
+    required this.spreadsheetId,
+    required this.folderId,
+    required this.title,
+    required this.url,
+  });
 
   final String spreadsheetId;
   final String folderId;
@@ -56,10 +79,18 @@ class GoogleWorkbookApi implements WorkbookApi {
 
   Future<_Clients> _clients({bool prompt = false}) async {
     final session = _session;
-    if (session == null) throw GoogleApiException('Google অ্যাকাউন্ট সংযুক্ত নেই', statusCode: 401);
+    if (session == null) {
+      throw GoogleApiException(
+        'Google অ্যাকাউন্ট সংযুক্ত নেই',
+        statusCode: 401,
+      );
+    }
     final headers = await _auth.authorizationHeaders(session, prompt: prompt);
     if (headers.isEmpty) {
-      throw GoogleApiException('Google অনুমতি প্রয়োজন — পুনরায় সংযোগ করুন', statusCode: 401);
+      throw GoogleApiException(
+        'Google অনুমতি প্রয়োজন — পুনরায় সংযোগ করুন',
+        statusCode: 401,
+      );
     }
     final client = _AuthedClient(_baseClient, headers);
     return _Clients(sheets.SheetsApi(client), drive.DriveApi(client));
@@ -76,9 +107,16 @@ class GoogleWorkbookApi implements WorkbookApi {
       final message = e.toString();
       final status = _statusFrom(message);
       if (status == 401) {
-        throw GoogleApiException('Google সেশনের মেয়াদ শেষ — পুনরায় সংযোগ করুন', statusCode: 401);
+        throw GoogleApiException(
+          'Google সেশনের মেয়াদ শেষ — পুনরায় সংযোগ করুন',
+          statusCode: 401,
+        );
       }
-      throw GoogleApiException(message, statusCode: status, retryAfter: _retryAfterFrom(message));
+      throw GoogleApiException(
+        message,
+        statusCode: status,
+        retryAfter: _retryAfterFrom(message),
+      );
     }
   }
 
@@ -92,7 +130,10 @@ class GoogleWorkbookApi implements WorkbookApi {
     return _guard(() async {
       final c = await _clients(prompt: true);
       final folder = await c.driveApi.files.create(
-        drive.File(name: folderName, mimeType: 'application/vnd.google-apps.folder'),
+        drive.File(
+          name: folderName,
+          mimeType: 'application/vnd.google-apps.folder',
+        ),
         $fields: 'id,name',
       );
       final now = DateTime.now().toUtc().toIso8601String();
@@ -100,7 +141,11 @@ class GoogleWorkbookApi implements WorkbookApi {
         sheets.Spreadsheet(
           properties: sheets.SpreadsheetProperties(title: title),
           sheets: SheetTabs.tabNames
-              .map((name) => sheets.Sheet(properties: sheets.SheetProperties(title: name)))
+              .map(
+                (name) => sheets.Sheet(
+                  properties: sheets.SheetProperties(title: name),
+                ),
+              )
               .toList(),
         ),
       );
@@ -138,11 +183,89 @@ class GoogleWorkbookApi implements WorkbookApi {
         spreadsheetId,
       );
 
+      // Neat sheet layout: frozen bold sage header row + readable column
+      // widths on every tab. Cosmetic only — never fail provisioning for it.
+      try {
+        final meta = await c.sheetsApi.spreadsheets.get(
+          spreadsheetId,
+          $fields: 'sheets.properties',
+        );
+        final sheetIdByTitle = <String, int>{
+          for (final s in meta.sheets ?? const <sheets.Sheet>[])
+            if (s.properties?.title != null && s.properties?.sheetId != null)
+              s.properties!.title!: s.properties!.sheetId!,
+        };
+        final requests = <sheets.Request>[
+          for (final entry in SheetTabs.headers.entries)
+            if (sheetIdByTitle[entry.key] != null) ...<sheets.Request>[
+              sheets.Request(
+                updateSheetProperties: sheets.UpdateSheetPropertiesRequest(
+                  properties: sheets.SheetProperties(
+                    sheetId: sheetIdByTitle[entry.key],
+                    gridProperties: sheets.GridProperties(frozenRowCount: 1),
+                  ),
+                  fields: 'gridProperties.frozenRowCount',
+                ),
+              ),
+              sheets.Request(
+                repeatCell: sheets.RepeatCellRequest(
+                  range: sheets.GridRange(
+                    sheetId: sheetIdByTitle[entry.key],
+                    startRowIndex: 0,
+                    endRowIndex: 1,
+                  ),
+                  cell: sheets.CellData(
+                    userEnteredFormat: sheets.CellFormat(
+                      backgroundColor: sheets.Color(
+                        red: 0.898,
+                        green: 0.933,
+                        blue: 0.898,
+                      ),
+                      textFormat: sheets.TextFormat(
+                        bold: true,
+                        foregroundColor: sheets.Color(
+                          red: 0.051,
+                          green: 0.231,
+                          blue: 0.18,
+                        ),
+                      ),
+                    ),
+                  ),
+                  fields: 'userEnteredFormat(backgroundColor,textFormat)',
+                ),
+              ),
+              sheets.Request(
+                updateDimensionProperties:
+                    sheets.UpdateDimensionPropertiesRequest(
+                      range: sheets.DimensionRange(
+                        sheetId: sheetIdByTitle[entry.key],
+                        dimension: 'COLUMNS',
+                        startIndex: 0,
+                        endIndex: entry.value.length,
+                      ),
+                      properties: sheets.DimensionProperties(pixelSize: 150),
+                      fields: 'pixelSize',
+                    ),
+              ),
+            ],
+        ];
+        if (requests.isNotEmpty) {
+          await c.sheetsApi.spreadsheets.batchUpdate(
+            sheets.BatchUpdateSpreadsheetRequest(requests: requests),
+            spreadsheetId,
+          );
+        }
+      } catch (_) {
+        // Formatting is best-effort; headers/data are already written.
+      }
+
       return WorkbookRef(
         spreadsheetId: spreadsheetId,
         folderId: folder.id!,
         title: title,
-        url: created.spreadsheetUrl ?? 'https://docs.google.com/spreadsheets/d/$spreadsheetId',
+        url:
+            created.spreadsheetUrl ??
+            'https://docs.google.com/spreadsheets/d/$spreadsheetId',
       );
     });
   }
@@ -151,12 +274,17 @@ class GoogleWorkbookApi implements WorkbookApi {
   Future<WorkbookRef> openWorkbook(String spreadsheetId) async {
     return _guard(() async {
       final c = await _clients();
-      final meta = await c.sheetsApi.spreadsheets.get(spreadsheetId, $fields: 'spreadsheetId,properties.title,spreadsheetUrl');
+      final meta = await c.sheetsApi.spreadsheets.get(
+        spreadsheetId,
+        $fields: 'spreadsheetId,properties.title,spreadsheetUrl',
+      );
       return WorkbookRef(
         spreadsheetId: spreadsheetId,
         folderId: '',
         title: meta.properties?.title ?? 'আমলনামা',
-        url: meta.spreadsheetUrl ?? 'https://docs.google.com/spreadsheets/d/$spreadsheetId',
+        url:
+            meta.spreadsheetUrl ??
+            'https://docs.google.com/spreadsheets/d/$spreadsheetId',
       );
     });
   }
@@ -165,7 +293,10 @@ class GoogleWorkbookApi implements WorkbookApi {
   Future<List<List<Object?>>> readTab(String spreadsheetId, String tab) async {
     return _guard(() async {
       final c = await _clients();
-      final response = await c.sheetsApi.spreadsheets.values.get(spreadsheetId, '$tab!A1:Z50000');
+      final response = await c.sheetsApi.spreadsheets.values.get(
+        spreadsheetId,
+        '$tab!A1:Z50000',
+      );
       return (response.values ?? const <List<Object?>>[])
           .map((row) => List<Object?>.from(row))
           .toList();
@@ -173,7 +304,11 @@ class GoogleWorkbookApi implements WorkbookApi {
   }
 
   @override
-  Future<void> appendRows(String spreadsheetId, String tab, List<List<Object?>> rows) async {
+  Future<void> appendRows(
+    String spreadsheetId,
+    String tab,
+    List<List<Object?>> rows,
+  ) async {
     if (rows.isEmpty) return;
     await _guard(() async {
       final c = await _clients();
@@ -188,7 +323,12 @@ class GoogleWorkbookApi implements WorkbookApi {
   }
 
   @override
-  Future<void> updateRows(String spreadsheetId, String tab, int startRow, List<List<Object?>> rows) async {
+  Future<void> updateRows(
+    String spreadsheetId,
+    String tab,
+    int startRow,
+    List<List<Object?>> rows,
+  ) async {
     if (rows.isEmpty) return;
     await _guard(() async {
       final c = await _clients();
@@ -202,7 +342,11 @@ class GoogleWorkbookApi implements WorkbookApi {
   }
 
   @override
-  Future<void> grantAccess(String spreadsheetId, String email, {bool writer = true}) async {
+  Future<void> grantAccess(
+    String spreadsheetId,
+    String email, {
+    bool writer = true,
+  }) async {
     await _guard(() async {
       final c = await _clients(prompt: true);
       await c.driveApi.permissions.create(
@@ -222,7 +366,10 @@ class GoogleWorkbookApi implements WorkbookApi {
   Future<void> revokeAccess(String spreadsheetId, String email) async {
     await _guard(() async {
       final c = await _clients(prompt: true);
-      final list = await c.driveApi.permissions.list(spreadsheetId, $fields: 'permissions(id,emailAddress)');
+      final list = await c.driveApi.permissions.list(
+        spreadsheetId,
+        $fields: 'permissions(id,emailAddress)',
+      );
       for (final permission in list.permissions ?? const <drive.Permission>[]) {
         if (permission.emailAddress?.toLowerCase() == email.toLowerCase()) {
           await c.driveApi.permissions.delete(spreadsheetId, permission.id!);
@@ -285,7 +432,8 @@ class _AuthedClient extends http.BaseClient {
 class FakeWorkbookApi implements WorkbookApi {
   FakeWorkbookApi({this.failNextAppends = 0});
 
-  final Map<String, Map<String, List<List<Object?>>>> _books = <String, Map<String, List<List<Object?>>>>{};
+  final Map<String, Map<String, List<List<Object?>>>> _books =
+      <String, Map<String, List<List<Object?>>>>{};
   final Map<String, Set<String>> _permissions = <String, Set<String>>{};
   int failNextAppends;
   int appendCalls = 0;
@@ -308,11 +456,24 @@ class FakeWorkbookApi implements WorkbookApi {
         entry.key: <List<Object?>>[
           entry.value,
           if (entry.key == SheetTabs.meta)
-            <Object?>[SheetTabs.schemaVersion, '1.0.0', 'bn_BD', ownerEmail, mode, now, now],
+            <Object?>[
+              SheetTabs.schemaVersion,
+              '1.0.0',
+              'bn_BD',
+              ownerEmail,
+              mode,
+              now,
+              now,
+            ],
         ],
     };
     _permissions[id] = <String>{ownerEmail};
-    return WorkbookRef(spreadsheetId: id, folderId: 'folder-$_counter', title: title, url: 'https://sheets.test/$id');
+    return WorkbookRef(
+      spreadsheetId: id,
+      folderId: 'folder-$_counter',
+      title: title,
+      url: 'https://sheets.test/$id',
+    );
   }
 
   @override
@@ -320,7 +481,12 @@ class FakeWorkbookApi implements WorkbookApi {
     if (!_books.containsKey(spreadsheetId)) {
       throw GoogleApiException('Not found', statusCode: 404);
     }
-    return WorkbookRef(spreadsheetId: spreadsheetId, folderId: '', title: 'আমলনামা', url: 'https://sheets.test/$spreadsheetId');
+    return WorkbookRef(
+      spreadsheetId: spreadsheetId,
+      folderId: '',
+      title: 'আমলনামা',
+      url: 'https://sheets.test/$spreadsheetId',
+    );
   }
 
   @override
@@ -331,17 +497,32 @@ class FakeWorkbookApi implements WorkbookApi {
   }
 
   @override
-  Future<void> appendRows(String spreadsheetId, String tab, List<List<Object?>> rows) async {
+  Future<void> appendRows(
+    String spreadsheetId,
+    String tab,
+    List<List<Object?>> rows,
+  ) async {
     appendCalls++;
     if (failNextAppends > 0) {
       failNextAppends--;
-      throw GoogleApiException('Rate limit exceeded', statusCode: 429, retryAfter: const Duration(seconds: 1));
+      throw GoogleApiException(
+        'Rate limit exceeded',
+        statusCode: 429,
+        retryAfter: const Duration(seconds: 1),
+      );
     }
-    _books[spreadsheetId]!.putIfAbsent(tab, () => <List<Object?>>[]).addAll(rows.map((r) => List<Object?>.from(r)));
+    _books[spreadsheetId]!
+        .putIfAbsent(tab, () => <List<Object?>>[])
+        .addAll(rows.map((r) => List<Object?>.from(r)));
   }
 
   @override
-  Future<void> updateRows(String spreadsheetId, String tab, int startRow, List<List<Object?>> rows) async {
+  Future<void> updateRows(
+    String spreadsheetId,
+    String tab,
+    int startRow,
+    List<List<Object?>> rows,
+  ) async {
     final target = _books[spreadsheetId]![tab]!;
     for (var i = 0; i < rows.length; i++) {
       final index = startRow - 1 + i;
@@ -354,8 +535,14 @@ class FakeWorkbookApi implements WorkbookApi {
   }
 
   @override
-  Future<void> grantAccess(String spreadsheetId, String email, {bool writer = true}) async {
-    _permissions.putIfAbsent(spreadsheetId, () => <String>{}).add(email.toLowerCase());
+  Future<void> grantAccess(
+    String spreadsheetId,
+    String email, {
+    bool writer = true,
+  }) async {
+    _permissions
+        .putIfAbsent(spreadsheetId, () => <String>{})
+        .add(email.toLowerCase());
   }
 
   @override

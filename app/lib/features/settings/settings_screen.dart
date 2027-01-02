@@ -164,6 +164,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                       ),
                     ),
+                  if (spreadsheetId != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: SelectableText(
+                        'https://docs.google.com/spreadsheets/d/$spreadsheetId',
+                        style: const TextStyle(
+                          color: PaperPalette.emerald,
+                          fontSize: 12,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
                   if (_message != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
@@ -279,18 +291,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _message = null;
     });
     try {
-      final auth = ref.read(googleAuthProvider);
-      final session = await auth.signIn();
-      ref.read(sessionProvider.notifier).set(session);
-      ref.read(demoModeProvider.notifier).set(false);
-      final repo = ref.read(repositoryProvider);
-      await repo.setSetting(AmolRepository.googleConnectedKey, 'true');
-      await repo.ensureLocalMember(
-        email: session.email,
-        displayName: session.displayName,
-      );
-      ref.invalidate(currentMemberProvider);
+      await signInWithGoogle(ref);
       await ref.read(defaultAmolProvider.future);
+      // Signed in: pull/push anything already queued, without prompting.
+      attemptAutoSync(ref);
       setState(() => _message = t(context, 'settings.connected'));
     } catch (e) {
       setState(() => _message = '${t(context, 'settings.syncError')}: $e');
@@ -331,10 +335,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ownerEmail: me.email,
           );
       ref.invalidate(spreadsheetIdProvider);
+      // Push everything already on the phone to the new sheet right away.
+      final outcome = await ref
+          .read(syncServiceProvider)
+          .sync(spreadsheetId: provisioned.spreadsheetId);
+      ref.invalidate(pendingSyncCountProvider);
       if (mounted) {
         setState(
           () => _message =
-              '${t(context, 'settings.workbookConnected')}: ${provisioned.url}',
+              '${t(context, 'settings.workbookConnected')}: ${provisioned.url}'
+              '${outcome.ok ? '' : '\n${t(context, 'settings.syncError')}: ${outcome.error}'}',
         );
       }
     } catch (e) {

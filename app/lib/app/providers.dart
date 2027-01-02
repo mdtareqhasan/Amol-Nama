@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/localization.dart';
@@ -140,6 +142,68 @@ class SessionNotifier extends Notifier<GoogleSession?> {
       final api = ref.read(workbookApiProvider);
       if (api is GoogleWorkbookApi) api.attachSession(session);
     }
+  }
+}
+
+/// Full Google sign-in shared by Settings, Group and Onboarding: authenticates,
+/// flips out of demo mode + attaches the session (via [SessionNotifier.set]),
+/// persists the connected flag for silent restore, and makes sure the local
+/// member row matches the Google account.
+// ignore: avoid_dynamic_calls
+Future<GoogleSession> signInWithGoogle(dynamic ref) async {
+  final session = await ref.read(googleAuthProvider).signIn();
+  ref.read(sessionProvider.notifier).set(session);
+  final repo = ref.read(repositoryProvider);
+  await repo.setSetting(AmolRepository.googleConnectedKey, 'true');
+  await repo.ensureLocalMember(
+    email: session.email,
+    displayName: session.displayName,
+  );
+  ref.invalidate(currentMemberProvider);
+  return session;
+}
+
+/// Best-effort background sync: does nothing in personal (demo/local) mode or
+/// before a workbook exists. Failures are swallowed — the offline queue keeps
+/// everything for the next trigger (startup, resume, next log, manual sync).
+// ignore: avoid_dynamic_calls
+Future<void> attemptAutoSync(dynamic ref) async {
+  try {
+    if (ref.read(demoModeProvider) || ref.read(sessionProvider) == null) {
+      return;
+    }
+    final repo = ref.read(repositoryProvider);
+    final sheetId = await repo.getSetting(AmolRepository.spreadsheetIdKey);
+    if (sheetId == null || sheetId.isEmpty) return;
+    await ref.read(syncServiceProvider).sync(spreadsheetId: sheetId);
+    ref.invalidate(pendingSyncCountProvider);
+    ref.invalidate(dayViewProvider(ref.read(selectedDateProvider)));
+  } catch (_) {
+    // Offline or waiting for group approval: retry on the next trigger.
+  }
+}
+
+/// Debounces background sync triggers (e.g. after logging). The timer lives
+/// in an auto-disposed notifier so it is cancelled with the widget tree —
+/// a bare Timer in a widget leaves a pending timer in tests/dispose.
+final autoSyncSchedulerProvider =
+    NotifierProvider.autoDispose<AutoSyncScheduler, int>(AutoSyncScheduler.new);
+
+class AutoSyncScheduler extends Notifier<int> {
+  Timer? _timer;
+
+  @override
+  int build() {
+    ref.onDispose(() => _timer?.cancel());
+    return 0;
+  }
+
+  void schedule() {
+    state++;
+    _timer?.cancel();
+    _timer = Timer(const Duration(seconds: 2), () {
+      attemptAutoSync(ref);
+    });
   }
 }
 
